@@ -38,10 +38,13 @@ except Exception:
     _TZ = None
 _cache = {}
 _lock = threading.Lock()
+_lock_iconos = threading.Lock()
 ESTADO_FICH = os.path.join(DIR, "estado_pantallas.json")
 _estado = {}
 _estado_guardado = [0]
-ICONO_OK = re.compile(r"^/iconos/[0-9]{1,7}\.json$")
+ICONO_OK = re.compile(r"^/iconos/([0-9]{1,7})\.(json|gif)$")
+LAMETRIC = "https://developer.lametric.com/content/apps/icon_thumbs/%s.%s"
+_sin_icono = {}       # n -> time.time() del ultimo intento fallido en LaMetric
 DIAS = "LMXJVSD"
 
 
@@ -174,14 +177,68 @@ def con_pub(d, notif, lista_partidos):
     return d
 
 
+def _lametric(n, ext):
+    import urllib.request
+    try:
+        req = urllib.request.Request(LAMETRIC % (n, ext), headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            return r.read(65536)
+    except Exception:
+        return None
+
+
+def _hacer_icono(n, ext):
+    """Baja el icono de LaMetric la primera vez que alguien lo pide y lo deja en iconos/.
+    .gif: el GIF tal cual (animado) para la Awtrix; si solo hay PNG/JPG y esta PIL, se convierte.
+    .json: 8x8 {"p": "rrggbb" x 64} para la publicidad del marcador (necesita PIL)."""
+    if time.time() - _sin_icono.get((n, ext), 0) < 3600:
+        return None
+    gif = _lametric(n, "gif")
+    datos = None
+    if ext == "gif" and gif and gif[:3] == b"GIF":
+        datos = gif
+    else:
+        try:
+            import io
+            from PIL import Image
+            im = Image.open(io.BytesIO(gif or _lametric(n, "png") or b""))
+            im.seek(0)
+            im = im.convert("RGBA")
+            if ext == "gif":
+                fondo = Image.new("RGBA", im.size, (0, 0, 0, 255))
+                fondo.alpha_composite(im)
+                b = io.BytesIO()
+                fondo.convert("RGB").save(b, "GIF")
+                datos = b.getvalue()
+            else:
+                im = im.resize((8, 8), Image.NEAREST)
+                datos = json.dumps({"p": "".join(
+                    "000000" if a < 128 else "%02x%02x%02x" % (r, g, b)
+                    for r, g, b, a in (im.getpixel((x, y)) for y in range(8) for x in range(8)))}).encode()
+        except Exception as e:
+            print("icono %s.%s: %s" % (n, ext, e), flush=True)
+    if not datos:
+        _sin_icono[(n, ext)] = time.time()
+        return None
+    os.makedirs(os.path.join(DIR, "iconos"), exist_ok=True)
+    f = os.path.join(DIR, "iconos", "%s.%s" % (n, ext))
+    with open(f + ".tmp", "wb") as h:
+        h.write(datos)
+    os.replace(f + ".tmp", f)
+    return datos
+
+
 def icono(ruta):
-    if not ICONO_OK.match(ruta):
+    m = ICONO_OK.match(ruta)
+    if not m:
         return None
     try:
         with open(os.path.join(DIR, ruta.strip("/")), "rb") as f:
             return f.read()
     except OSError:
-        return None
+        pass
+    with _lock_iconos:
+        return _hacer_icono(m.group(1), m.group(2))
 
 
 def apuntar(k, nombre, ip, ruta, v=None, m=None):

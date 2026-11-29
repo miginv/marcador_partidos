@@ -1,18 +1,18 @@
 {
- "version": "1.0.17",
- "files": [
-  "boot.py",
-  "marcador_fbm.py",
-  "marcador_disp.py",
-  "gesdeportiva.py",
-  "modo_fbm.py",
-  "mensajes_fbm.py",
-  "wifi_portal.py",
-  "font_narrow.py",
-  "orientacion.py",
-  "fbm_http.py",
-  "ajustes_remotos.py",
-  "mensajes_remotos.py",
-  "pub_marcador.py"
- ]
+  "version": "1.0.18",
+  "files": [
+    "boot.py",
+    "marcador_fbm.py",
+    "marcador_disp.py",
+    "gesdeportiva.py",
+    "modo_fbm.py",
+    "mensajes_fbm.py",
+    "wifi_portal.py",
+    "font_narrow.py",
+    "orientacion.py",
+    "fbm_http.py",
+    "ajustes_remotos.py",
+    "mensajes_remotos.py",
+    "pub_marcador.py"
+  ]
 }

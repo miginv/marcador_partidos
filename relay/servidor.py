@@ -20,7 +20,8 @@ pantalla regalada a un equipo sigue solo sus partidos.
   GET /mensajes.json?k=<clave> -> mensajes para el modo reloj, de mensajes.json (ver mensajes.py)
   GET /m/<notif>.json lleva ademas "pub" dentro de "m": la publicidad de pub.json para ese
   partido (todos + su pabellon + el partido), ver mensajes.py
-  GET /iconos/<n>.json -> icono 8x8 {"p": "rrggbb" x 64} (relay/iconos, se hacen con icono.py)
+  GET /iconos/<n>.json -> icono 8x8 {"p": "rrggbb" x 64} para la publicidad del marcador
+  GET /iconos/<n>.gif  -> GIF de LaMetric para el modo reloj (se bajan solos la 1a vez a relay/iconos)
 Cada lectura con clave apunta la pantalla en estado_pantallas.json (hora, ip, version "v" y
 modo "m" si la placa los manda).
 Sin clave valida responde 404 (como si no hubiera nada). Se relee al cambiar el fichero.
@@ -194,7 +195,8 @@ class H(BaseHTTPRequestHandler):
             return self._resp(200, MSG.mensajes_de(c["claves"].get(k)))
         if ruta.startswith("/iconos/"):
             d = MSG.icono(ruta)
-            return self._resp(200, d) if d else self._resp(404, b'{"error":"no"}')
+            tipo = "image/gif" if ruta.endswith(".gif") else "application/json"
+            return self._resp(200, d, tipo) if d else self._resp(404, b'{"error":"no"}')
         if ruta == "/ajustes.json":
             try:
                 return self._resp(200, respuesta_ajustes(k))

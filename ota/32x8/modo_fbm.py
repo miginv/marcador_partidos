@@ -210,18 +210,28 @@ def actualizar():
     for fn in ficheros:
         gc.collect()
         try:
+            # en trozos: con r.content el fichero entero (23 KB) no cabia en RAM junto a TLS
+            n = 0
             r = requests.get(base + fn, headers={"Cache-Control": "no-cache"})
             try:
                 if r.status_code != 200:
                     raise OSError("HTTP %d" % r.status_code)
-                datos = r.content
+                with open(fn + ".new", "wb") as f:
+                    while True:
+                        b = r.raw.read(1024)
+                        if not b:
+                            break
+                        f.write(b)
+                        n += len(b)
+                b = None
+                for h, v in (getattr(r, "headers", None) or {}).items():
+                    if h.lower() == "content-length" and int(v) != n:
+                        raise OSError("cortado %d/%s" % (n, v))
             finally:
                 r.close()
-            if not datos:
+            if not n:
                 raise OSError("vacio")
-            with open(fn + ".new", "wb") as f:
-                f.write(datos)
-            del datos
+            print("[OTA]", fn, n)
         except Exception as e:
             print("[OTA] fallo", fn, e, "-> no se instala nada")
             for g in ficheros:

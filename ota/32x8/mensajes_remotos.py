@@ -73,3 +73,72 @@ def tocan(no_molestar=False, maximo=2):
         if len(r) >= maximo:
             break
     return r
+
+
+# ---------- Iconos del modo reloj ----------
+# La Awtrix los bajaba de LaMetric por https con el servidor web en marcha y casi siempre se
+# quedaba sin RAM para TLS (iconos que no salen). Ahora se piden al servidor propio por http
+# (GET <relay>/iconos/<n>.gif, el mismo GIF de LaMetric) y se guardan en trozos en /ICONS.
+_sin_icono = {}       # icono -> time.time() del ultimo fallo (no se reintenta en 1 h)
+
+
+def bajar_a_fichero(url, destino, cabeceras=None):
+    """GET guardado en trozos de 1 KB (sin tener el fichero entero en RAM). Bytes escritos."""
+    import requests
+    gc.collect()
+    r = requests.get(url, headers=cabeceras or {})
+    try:
+        if r.status_code != 200:
+            raise OSError("HTTP %d" % r.status_code)
+        n = 0
+        with open(destino, "wb") as f:
+            while True:
+                b = r.raw.read(1024)
+                if not b:
+                    break
+                f.write(b)
+                n += len(b)
+        return n
+    finally:
+        r.close()
+        gc.collect()
+
+
+def bajar_icono(icon_id):
+    """Sustituye a my_network.download_icon: True si /ICONS/<n>.gif queda disponible."""
+    import os
+    fich = "/ICONS/%s.gif" % icon_id
+    try:
+        if os.stat(fich)[6] > 0:
+            return True
+    except OSError:
+        pass
+    t = _sin_icono.get(icon_id)
+    if t is not None and time.time() - t < 3600:
+        return False
+    import ajustes_remotos
+    r = ajustes_remotos._relay()
+    if not r:
+        return False
+    try:
+        try:
+            os.mkdir("/ICONS")
+        except OSError:
+            pass
+        n = bajar_a_fichero(r[0] + "/iconos/%s.gif?k=%s" % (icon_id, r[1]), fich + ".tmp")
+        with open(fich + ".tmp", "rb") as f:
+            ok = n > 10 and f.read(3) == b"GIF"
+        if ok:
+            os.rename(fich + ".tmp", fich)
+            print("[ICONO]", icon_id, n, "bytes")
+            _sin_icono.pop(icon_id, None)
+            return True
+        print("[ICONO]", icon_id, "no es GIF")
+    except Exception as e:
+        print("[ICONO]", icon_id, "fallo:", e)
+    try:
+        os.remove(fich + ".tmp")
+    except OSError:
+        pass
+    _sin_icono[icon_id] = time.time()
+    return False

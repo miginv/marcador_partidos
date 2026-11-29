@@ -27,6 +27,12 @@ import json
 # se guarda en relay.json, que es lo que lee marcador_fbm. El resto de ajustes, como siempre.
 import ajustes_remotos
 import mensajes_remotos
+my_network.download_icon = mensajes_remotos.bajar_icono     # iconos por http del servidor propio
+try:
+    import os as _os
+    _os.remove("missing_icons.txt")       # lo llenaba la descarga antigua y nadie lo leia
+except OSError:
+    pass
 _settings_orig = my_server.handle_settings_request
 
 
