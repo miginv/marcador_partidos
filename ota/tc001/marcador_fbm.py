@@ -378,6 +378,10 @@ def _conectar_wifi():
             return
         print("[WIFI] conectando a", c.get("ssid"))
         try:
+            try:
+                _wlan.disconnect()   # limpia un estado de conexion atascado
+            except Exception:
+                pass
             _wlan.connect(c["ssid"], c["password"])
         except Exception as e:
             print("[WIFI]", e)
@@ -478,6 +482,7 @@ if _wlan.isconnected():
         PARTIDOS = _l
 _ult_descarga = time.time()
 _ult_ntp = time.time()
+_sin_wifi = None
 HECHOS = leer_hechos()
 print("[BOOT] partidos:", len(PARTIDOS), "hechos:", len(HECHOS))
 
@@ -516,6 +521,8 @@ while True:
             _sync_hora()
             print("[NTP] reintento:", "ok" if _hora_ok else "sin hora")
 
+        if _wlan.isconnected():
+            _sin_wifi = None
         p = siguiente()
         # sin partido cerca: modo mensajes (solo si la placa lo tiene y hay hora)
         if _hora_ok and modo_fbm.hay_mensajes():
@@ -539,6 +546,14 @@ while True:
 
         if not _wlan.isconnected():
             _dbg("[WIFI] desconectado, reconectando")
+            # si tras 5 min sigue sin red (la WiFi del ESP32 a veces se queda bloqueada
+            # tras un corte) se reinicia la placa
+            if _sin_wifi is None:
+                _sin_wifi = time.time()
+            elif time.time() - _sin_wifi > 300:
+                print("[WIFI] 5 min sin red -> reinicio")
+                import machine
+                machine.reset()
             _conectar_wifi()
             time.sleep(2)
             if not _hora_ok and _wlan.isconnected():
