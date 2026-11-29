@@ -443,6 +443,7 @@ if _wlan.isconnected():
     if _l is not None:
         PARTIDOS = _l
 _ult_descarga = time.time()
+_ult_ntp = time.time()
 HECHOS = leer_hechos()
 print("[BOOT] partidos:", len(PARTIDOS), "hechos:", len(HECHOS))
 
@@ -473,6 +474,13 @@ while True:
             if _l is not None:
                 PARTIDOS = _l
             del _l
+
+        # si el NTP fallo al arrancar se reintenta cada minuto: sin hora la placa no sabe
+        # que el partido aun queda lejos y no vuelve al reloj
+        if not _hora_ok and _wlan.isconnected() and time.time() - _ult_ntp > 60:
+            _ult_ntp = time.time()
+            _sync_hora()
+            print("[NTP] reintento:", "ok" if _hora_ok else "sin hora")
 
         p = siguiente()
         # sin partido cerca: modo mensajes (solo si la placa lo tiene y hay hora)
