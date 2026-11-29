@@ -1,5 +1,5 @@
 {
- "version": "1.0.16",
+ "version": "1.0.17",
  "files": [
   "boot.py",
   "marcador_fbm.py",
@@ -11,6 +11,8 @@
   "font_narrow.py",
   "orientacion.py",
   "fbm_http.py",
-  "ajustes_remotos.py"
+  "ajustes_remotos.py",
+  "mensajes_remotos.py",
+  "pub_marcador.py"
  ]
 }

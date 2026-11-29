@@ -246,3 +246,34 @@ def scroll_texto(text, color, segundos=5, y=3):
                                  time.ticks_ms())
         if espera > 0:
             time.sleep_ms(espera)
+
+
+def scroll_pub(text, color, icono=None, ms_paso=45):
+    """Anuncio: icono 8x8 fijo a la izquierda (192 bytes RGB, fila a fila) y el texto en
+    scroll por la derecha hasta salir por el icono."""
+    x0 = 9 if icono else 0
+    w = sum(_ancho_scroll(c) + 1 for c in text) - 1
+    bri = _bri()
+    c = (int(color[0] * bri), int(color[1] * bri), int(color[2] * bri))
+    ic = None
+    if icono:
+        ic = [(int(icono[i] * bri), int(icono[i + 1] * bri), int(icono[i + 2] * bri))
+              for i in range(0, 192, 3)]
+    for k in range(w + WIDTH - x0 + 1):
+        fb.fill(0)
+        x = WIDTH - k
+        for ch in text:
+            draw_char_at_position(ch, x, 3)
+            x += _ancho_scroll(ch) + 1
+        _np_clear()
+        for y in range(8):
+            fila = LED_MAP[y]
+            for xx in range(x0, WIDTH):
+                if fb.pixel(xx, y):
+                    np[fila[xx]] = c
+            if ic:
+                for xx in range(8):
+                    np[fila[xx]] = ic[y * 8 + xx]
+        np.write()
+        time.sleep_ms(ms_paso)
+    clear()

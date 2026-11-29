@@ -26,6 +26,7 @@ import json
 #   {"RELAY_SECRETO": "<64 hex>"}  secreto para descifrar las WiFis de ajustes_remotos
 # se guarda en relay.json, que es lo que lee marcador_fbm. El resto de ajustes, como siempre.
 import ajustes_remotos
+import mensajes_remotos
 _settings_orig = my_server.handle_settings_request
 
 
@@ -37,10 +38,40 @@ def _relay_json():
         return {}
 
 
+_BRILLO_BASE = my_shared.BRIGHTNESS
+_nm = [False]       # en franja de no molestar
+
+
+def _minuto_local():
+    t = time.localtime()
+    off = my_network.UTC_OFFSET + (my_network.DST_OFFSET if my_network.is_summer_time(t) else 0)
+    t = time.localtime(time.time() + off)
+    return t[3] * 60 + t[4]
+
+
 def _brillo():
-    b = ajustes_remotos.brillo()
+    """Brillo mandado por el servidor, o el minimo de no molestar si toca."""
+    nm = None
+    if time.localtime()[0] >= 2024:
+        nm = ajustes_remotos.no_molestar(_minuto_local())
+    global _BRILLO_BASE
+    if bool(nm) != bool(_nm[0]):
+        print("[AJUSTES] no molestar:", "si" if nm else "no")
+        if nm:
+            _BRILLO_BASE = my_shared.BRIGHTNESS      # para volver al de antes al salir
+    salir = _nm[0] and not nm
+    _nm[0] = nm
+    b = nm or ajustes_remotos.brillo()
     if b:
         my_shared.BRIGHTNESS = b
+    elif salir:
+        my_shared.BRIGHTNESS = _BRILLO_BASE
+
+
+def _mensajes():
+    for p in mensajes_remotos.tocan(bool(_nm[0])):
+        if not my_server.enqueue_awtrix_payload(p):
+            break
 
 
 def _settings(cl, body):
@@ -70,9 +101,10 @@ my_server.handle_settings_request = _settings
 
 REVISAR_SEG = 60
 DESCARGA_SEG = 15 * 60
+AJUSTES_SEG = 5 * 60       # ajustes y mensajes del servidor (cambios en caliente)
 REFRESCO_SEG = 3600         # sin lista nueva en 1 h: reinicio para bajarla con RAM libre
 OTA_SEG = 6 * 3600          # la OTA solo se hace al arrancar: reinicio cada 6 h
-_t = {"rev": 0, "desc": 0, "ok": time.time(), "ota": time.time()}
+_t = {"rev": 0, "desc": 0, "aj": 0, "ok": time.time(), "ota": time.time()}
 _frame_orig = my_display.display_clock_frame
 
 
@@ -82,8 +114,12 @@ def _revisar():
         _t["desc"] = ahora
         if modo_fbm.descargar():
             _t["ok"] = ahora
-        if ajustes_remotos.bajar():
-            _brillo()
+    if ahora - _t["aj"] >= AJUSTES_SEG:
+        _t["aj"] = ahora
+        ajustes_remotos.bajar()
+        mensajes_remotos.bajar()
+    _brillo()
+    _mensajes()
     p = modo_fbm.partido_cercano()
     if p:
         print("[MODO] partido cerca:", p.get("hora"), p.get("local"), "vs", p.get("visit"))
@@ -117,8 +153,9 @@ except Exception as _e:
 if modo_fbm.descargar():
     print("[MODO] lista descargada")
 ajustes_remotos.bajar()
+mensajes_remotos.bajar()
 _brillo()
-_t["ota"] = _t["ok"] = _t["desc"] = time.time()   # tras el NTP: el reloj ha saltado
+_t["ota"] = _t["ok"] = _t["desc"] = _t["aj"] = time.time()   # tras el NTP: el reloj ha saltado
 my_display.process_awtrix({
     "text": "{} {} {}".format(my_network.get_ssid(), my_network.get_ip(), my_network.get_hostname()),
     "color": [0, 80, 255], "icon": 32930, "repeat": 1, "textCase": 3, "scrollspeed": 50})

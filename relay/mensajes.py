@@ -1,0 +1,211 @@
+"""Mensajes, publicidad y estado de las pantallas para servidor.py (ficheros en relay/,
+ninguno va al repo; se releen solos al cambiar).
+
+mensajes.json -> modo reloj (fuera de partido):
+  {"grupos": {"serracines": ["Pantalla 34dc", "Pantalla a085"]},
+   "todas": [ {mensaje}, ... ], "<grupo>": [...], "<nombre de pantalla>": [...]}
+  mensaje: {"id": "bar1", "texto": "Bar X: 2x1", "icono": 1234, "color": "#FFAA00",
+            "repetir_min": 10, "urgente": false,
+            "desde": "2026-12-01 18:00", "hasta": "2026-12-01 23:00",   (opcionales)
+            "dias": "LMXJV", "horas": "18:00-23:00"}                    (opcionales)
+  El servidor solo manda los que tocan ahora (hora de Madrid); la placa los repite cada
+  repetir_min. "urgente" sale aunque la pantalla este en no molestar.
+
+pub.json -> publicidad durante el partido, se mete en /m/<notif>.json como m.pub:
+  {"todos": [ {anuncio}, ... ],
+   "campo": {"C.E.I.P. SERRACINES, PABELLON": [ ... ]},
+   "partido": {"389758": [ ... ]}}
+  anuncio: {"id": "a1", "texto": "Patrocina: Ferreteria Lopez", "icono": 1234,
+            "color": "#00FF00", "cada_s": 120, "cuando": "parado" | "siempre",
+            "urgente": false, "desde"/"hasta"/"dias"/"horas" como arriba}
+  "parado": solo en tiempo muerto, descanso, entre cuartos o antes de empezar.
+  "urgente": una sola vez, en la siguiente ocasion. Con el mismo id, manda el mas concreto.
+
+Colores: "#RRGGBB" o [r, g, b]; a la placa siempre le llega [r, g, b]."""
+import datetime
+import hashlib
+import json
+import os
+import re
+import threading
+import time
+
+DIR = os.path.dirname(os.path.abspath(__file__))
+try:
+    from zoneinfo import ZoneInfo
+    _TZ = ZoneInfo("Europe/Madrid")
+except Exception:
+    _TZ = None
+_cache = {}
+_lock = threading.Lock()
+ESTADO_FICH = os.path.join(DIR, "estado_pantallas.json")
+_estado = {}
+_estado_guardado = [0]
+ICONO_OK = re.compile(r"^/iconos/[0-9]{1,7}\.json$")
+DIAS = "LMXJVSD"
+
+
+def _leer(nombre, defecto):
+    """JSON de relay/ releido si cambia en disco; con error se queda el anterior."""
+    f = os.path.join(DIR, nombre)
+    try:
+        mt = os.path.getmtime(f)
+    except OSError:
+        return defecto
+    c = _cache.get(nombre)
+    if not c or c[0] != mt:
+        try:
+            c = (mt, json.load(open(f)))
+        except Exception as e:
+            print("%s no valido: %s" % (nombre, e), flush=True)
+            return c[1] if c else defecto
+        _cache[nombre] = c
+    return c[1]
+
+
+def ahora():
+    return datetime.datetime.now(_TZ) if _TZ else datetime.datetime.now()
+
+
+def toca(x, t=None):
+    """True si el mensaje/anuncio vale ahora (desde, hasta, dias, horas)."""
+    t = t or ahora()
+    txt = t.strftime("%Y-%m-%d %H:%M")
+    if x.get("desde") and txt < x["desde"]:
+        return False
+    if x.get("hasta") and txt >= x["hasta"]:
+        return False
+    if x.get("dias") and DIAS[t.weekday()] not in x["dias"].upper():
+        return False
+    if x.get("horas"):
+        try:
+            a, b = x["horas"].split("-")
+            hm = t.strftime("%H:%M")
+            if not (a <= hm < b if a <= b else hm >= a or hm < b):
+                return False
+        except ValueError:
+            pass
+    return True
+
+
+def color(c):
+    if isinstance(c, str) and re.match(r"^#?[0-9a-fA-F]{6}$", c):
+        c = c.lstrip("#")
+        return [int(c[i:i + 2], 16) for i in (0, 2, 4)]
+    if isinstance(c, (list, tuple)) and len(c) == 3:
+        return [max(0, min(255, int(v))) for v in c]
+    return [255, 255, 255]
+
+
+def _limpio(x, campos):
+    r = {"id": str(x.get("id") or hashlib.sha1(x.get("texto", "").encode()).hexdigest()[:8]),
+         "texto": str(x.get("texto", ""))[:200], "color": color(x.get("color"))}
+    try:
+        if x.get("icono"):
+            r["icono"] = int(x["icono"])
+    except (TypeError, ValueError):
+        pass
+    for c, defecto in campos:
+        v = x.get(c, defecto)
+        if v is not None:
+            r[c] = v
+    return r
+
+
+def _respuesta(lista):
+    v = hashlib.sha256(json.dumps(lista, sort_keys=True).encode()).hexdigest()[:12]
+    return v, lista
+
+
+def mensajes_de(nombre):
+    d = _leer("mensajes.json", {})
+    partes = list(d.get("todas", []))
+    for g, pantallas in d.get("grupos", {}).items():
+        if nombre and nombre in pantallas:
+            partes += d.get(g, [])
+    if nombre:
+        partes += d.get(nombre, [])
+    t = ahora()
+    vistos = {}
+    for x in partes:
+        if isinstance(x, dict) and x.get("texto") and toca(x, t):
+            m = _limpio(x, (("repetir_min", 10), ("urgente", None)))
+            vistos[m["id"]] = m
+    v, lista = _respuesta(list(vistos.values()))
+    return json.dumps({"v": v, "mensajes": lista}, ensure_ascii=False).encode()
+
+
+def pub_de(notif, lista_partidos=None):
+    d = _leer("pub.json", {})
+    campo = None
+    if lista_partidos:
+        try:
+            for p in json.loads(lista_partidos).get("partidos", []):
+                if str(p.get("notif")) == notif:
+                    campo = p.get("campo")
+                    break
+        except Exception:
+            pass
+    partes = list(d.get("todos", []))
+    if campo:
+        partes += d.get("campo", {}).get(campo, [])
+    partes += d.get("partido", {}).get(notif, [])
+    t = ahora()
+    vistos = {}
+    for x in partes:
+        if isinstance(x, dict) and x.get("texto") and toca(x, t):
+            a = _limpio(x, (("cada_s", 120), ("cuando", "parado"), ("urgente", None)))
+            vistos[a["id"]] = a
+    return list(vistos.values())
+
+
+def con_pub(d, notif, lista_partidos):
+    """El JSON del partido con m.pub (bytes); si no hay publicidad, tal cual."""
+    try:
+        pub = pub_de(notif, lista_partidos)
+        if not pub:
+            return d
+        j = json.loads(d)
+        if isinstance(j.get("m"), dict):
+            j["m"]["pub"] = pub
+            return json.dumps(j, ensure_ascii=False).encode()
+    except Exception as e:
+        print("pub:", e, flush=True)
+    return d
+
+
+def icono(ruta):
+    if not ICONO_OK.match(ruta):
+        return None
+    try:
+        with open(os.path.join(DIR, ruta.strip("/")), "rb") as f:
+            return f.read()
+    except OSError:
+        return None
+
+
+def apuntar(k, nombre, ip, ruta, v=None, m=None):
+    """Ultima vez que se ha visto cada pantalla (estado_pantallas.json, cada 30 s como mucho)."""
+    if not k:
+        return
+    with _lock:
+        e = _estado.setdefault(nombre, {})
+        e.update(visto=time.strftime("%Y-%m-%d %H:%M:%S"), ip=ip, ruta=ruta)
+        if v:
+            e["v"] = v[:20]
+        if m:
+            e["m"] = m[:12]
+        if time.time() - _estado_guardado[0] > 30:
+            _estado_guardado[0] = time.time()
+            try:
+                with open(ESTADO_FICH + ".tmp", "w") as f:
+                    json.dump(_estado, f, indent=1, sort_keys=True)
+                os.replace(ESTADO_FICH + ".tmp", ESTADO_FICH)
+            except OSError:
+                pass
+
+
+try:
+    _estado.update(json.load(open(ESTADO_FICH)))
+except Exception:
+    pass

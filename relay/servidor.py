@@ -16,6 +16,13 @@ pantalla regalada a un equipo sigue solo sus partidos.
   Lo de la pantalla manda sobre "todas"; las WiFis se suman. Las WiFis solo salen cifradas
   (AES-256-CBC + firma, ver ota/32x8/ajustes_remotos.py) y solo si la clave tiene secreto.
   "equipos" en ajustes.json tambien filtra /partidos.json, como en claves.json.
+"no_molestar": {"desde": "23:00", "hasta": "08:00", "brillo": 1} tambien va en ajustes.json.
+  GET /mensajes.json?k=<clave> -> mensajes para el modo reloj, de mensajes.json (ver mensajes.py)
+  GET /m/<notif>.json lleva ademas "pub" dentro de "m": la publicidad de pub.json para ese
+  partido (todos + su pabellon + el partido), ver mensajes.py
+  GET /iconos/<n>.json -> icono 8x8 {"p": "rrggbb" x 64} (relay/iconos, se hacen con icono.py)
+Cada lectura con clave apunta la pantalla en estado_pantallas.json (hora, ip, version "v" y
+modo "m" si la placa los manda).
 Sin clave valida responde 404 (como si no hubiera nada). Se relee al cambiar el fichero.
 Maximo LIMITE_MIN lecturas por minuto y por IP (429 si se pasa).
 token.txt y claves.json nunca van al repo.
@@ -40,7 +47,8 @@ CLAVES_FICH = os.path.join(DIR, "claves.json")
 _claves = {"mtime": None, "obligatoria": False, "claves": {}, "equipos": {}, "secretos": {}}
 AJUSTES_FICH = os.path.join(DIR, "ajustes.json")
 _ajustes = {"mtime": None, "d": {}}
-CAMPOS = ("brillo", "brillo_marcador", "wifis", "equipos")
+CAMPOS = ("brillo", "brillo_marcador", "wifis", "equipos", "no_molestar")
+import mensajes as MSG
 LIMITE_MIN = 120
 _uso = {}             # ip -> [minuto, peticiones]
 
@@ -179,6 +187,14 @@ class H(BaseHTTPRequestHandler):
         k = (parse_qs(partes.query).get("k") or [self.headers.get("X-Key") or ""])[0]
         if c["obligatoria"] and k not in c["claves"]:
             return self._resp(404, b'{"error":"no"}')
+        q = parse_qs(partes.query)
+        MSG.apuntar(k, c["claves"].get(k, "?"), self.client_address[0], ruta,
+                    (q.get("v") or [None])[0], (q.get("m") or [None])[0])
+        if ruta == "/mensajes.json":
+            return self._resp(200, MSG.mensajes_de(c["claves"].get(k)))
+        if ruta.startswith("/iconos/"):
+            d = MSG.icono(ruta)
+            return self._resp(200, d) if d else self._resp(404, b'{"error":"no"}')
         if ruta == "/ajustes.json":
             try:
                 return self._resp(200, respuesta_ajustes(k))
@@ -193,6 +209,10 @@ class H(BaseHTTPRequestHandler):
             e = equipos_de(k)
             if e:
                 d = filtrar(d, e)
+        elif ruta.startswith("/m/") and "_" not in ruta:
+            with _lock:
+                lista = DATOS.get("/partidos.json")
+            d = MSG.con_pub(d, ruta[3:-5], lista)
         self._resp(200, d)
 
     do_HEAD = do_GET

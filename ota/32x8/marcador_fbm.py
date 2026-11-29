@@ -45,6 +45,8 @@ if RELAY:
 else:
     import gesdeportiva as fbm
 import modo_fbm
+if RELAY:
+    fbm.EXTRA = modo_fbm.estado("marcador")
 
 
 def _dbg(*a):
@@ -623,9 +625,21 @@ while True:
         if jg and (jg.get("id"), ACTUAL) != _jug_vista[0]:
             jugada = (jg["txt"], color_jugada(p, jg))
             _jug_vista[0] = (jg.get("id"), ACTUAL)
+        pub = m.get("pub")
         _dbg("[LOOP] {} {}-{} {} | {} {} | {}".format(AL, rl, rv, AV, cuarto, tiempo, estado))
         del m
         gc.collect()
+
+        if pub and estado != "FINALIZADO":
+            try:
+                import pub_marcador
+                _a = pub_marcador.elegir(pub, descanso or parado or (rl == 0 and rv == 0 and not tiempo))
+                if _a:
+                    pub_marcador.mostrar(_a, my_display, fbm)
+                _a = None
+            except Exception as e:
+                print("[PUB] error:", e)
+        pub = None
 
         if estado == "FINALIZADO":
             _dbg("[LOOP] FINALIZADO", AL, rl, rv, AV, "-> siguiente partido")

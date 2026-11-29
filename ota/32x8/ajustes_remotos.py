@@ -1,5 +1,6 @@
 # Ajustes de esta pantalla que manda el servidor propio: GET <relay>/ajustes.json?k=<clave>
-#   {"v": "<huella>", "brillo": 0-100, "brillo_marcador": 0-100, "wifis": "<cifrado>"}
+#   {"v": "<huella>", "brillo": 0-100, "brillo_marcador": 0-100, "wifis": "<cifrado>",
+#    "no_molestar": {"desde": "23:00", "hasta": "08:00", "brillo": 1}}
 # Solo se aplican los campos de esta lista; lo demas se ignora. Se guardan en
 # ajustes_remotos.json y nunca se tocan config.json ni my_shared.py.
 # Las WiFis van cifradas (AES-256-CBC) con el secreto de la placa ("secreto" en relay.json,
@@ -46,7 +47,13 @@ def _descifrar(texto, secreto):
     return json.loads(pt[:-pt[-1]])
 
 
-def bajar():
+def _hm(t):
+    """"23:00" -> minutos desde las 00:00."""
+    h, m = str(t).split(":")
+    return int(h) * 60 + int(m)
+
+
+def bajar(modo="mensajes"):
     """Baja los ajustes; si han cambiado los guarda y devuelve el dict, si no None."""
     r = _relay()
     if not r:
@@ -54,7 +61,8 @@ def bajar():
     gc.collect()
     try:
         import requests
-        resp = requests.get(r[0] + "/ajustes.json?k=" + r[1])
+        import modo_fbm
+        resp = requests.get(r[0] + "/ajustes.json?k=" + r[1] + modo_fbm.estado(modo))
         try:
             if resp.status_code != 200:
                 return None
@@ -72,6 +80,13 @@ def bajar():
             nuevo[k] = max(1, min(100, int(d[k])))
         except Exception:
             pass
+    nm = d.get("no_molestar")
+    if isinstance(nm, dict):
+        try:
+            nuevo["no_molestar"] = {"desde": _hm(nm["desde"]), "hasta": _hm(nm["hasta"]),
+                                    "brillo": max(1, min(100, int(nm.get("brillo", 1))))}
+        except Exception as e:
+            print("[AJUSTES] no_molestar:", e)
     if d.get("wifis") and r[2]:
         try:
             nuevo["wifis"] = [{"ssid": str(w["ssid"]), "password": str(w.get("password", ""))}
@@ -95,3 +110,13 @@ def brillo(marcador=False):
 
 def wifis():
     return leer().get("wifis", [])
+
+
+def no_molestar(minuto):
+    """Brillo (0-1) si el minuto del dia (hora local) cae en la franja de no molestar, si no None."""
+    nm = leer().get("no_molestar")
+    if not nm:
+        return None
+    a, b = nm["desde"], nm["hasta"]
+    dentro = a <= minuto < b if a <= b else (minuto >= a or minuto < b)
+    return nm["brillo"] / 100.0 if dentro else None

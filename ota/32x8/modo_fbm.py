@@ -128,7 +128,7 @@ def descargar():
         pass
     r = relay()
     if r:
-        url = r[0] + "/partidos.json?k=" + r[1]
+        url = r[0] + "/partidos.json?k=" + r[1] + estado("mensajes")
     gc.collect()
     try:
         import requests
@@ -167,6 +167,11 @@ def _ver(s):
         return tuple(int(x) for x in s.strip().split("."))
     except Exception:
         return (0,)
+
+
+def estado(modo):
+    """Lo que la placa le cuenta al servidor en cada lectura: version OTA y modo."""
+    return "&v=" + (version_local() or "0") + "&m=" + modo
 
 
 def version_local():

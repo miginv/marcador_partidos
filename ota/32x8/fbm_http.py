@@ -8,6 +8,7 @@ import socket
 
 URL = ""            # http://host[:puerto] (lo fija marcador_fbm desde ajustes_tc001)
 CLAVE = ""          # clave de esta pantalla en el servidor (sin ella responde 404)
+EXTRA = ""          # "&v=<version>&m=<modo>": la placa se apunta en el servidor
 _sid = "relay"      # marcador_fbm vuelve a buscar el partido si son None
 _key = "relay"
 _last_hora = ""
@@ -17,7 +18,7 @@ def con_clave(ruta):
     """Ruta con la clave de la pantalla (?k=...) si la hay."""
     if not CLAVE:
         return ruta
-    return ruta + ("&" if "?" in ruta else "?") + "k=" + CLAVE
+    return ruta + ("&" if "?" in ruta else "?") + "k=" + CLAVE + EXTRA
 
 
 def _get(ruta):
