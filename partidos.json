@@ -1,79 +1,7 @@
 {
- "actualizado": "2026-11-28 13:00",
+ "actualizado": "2026-11-29 13:00",
  "nota": "Borra o anade entradas libremente. La placa usa notif+buscar+skip para localizar el partido; ts = inicio en epoch UTC (segundos).",
  "partidos": [
-  {
-   "ts": 1795867200,
-   "fecha": "28/11/2026",
-   "hora": "13:00",
-   "local": "VIRGEN DE ATOCHA B",
-   "visit": "COSLADA C.B. SERRACINES",
-   "campo": "VIRGEN DE ATOCHA, COLEGIO",
-   "categoria": "Infantil Fem. Pref.",
-   "notif": "404438",
-   "buscar": "serracines",
-   "skip": 100
-  },
-  {
-   "ts": 1795873500,
-   "fecha": "28/11/2026",
-   "hora": "14:45",
-   "local": "MOVISTAR ESTUDIANTES ETXARRI",
-   "visit": "COSLADA C.B. SERRACINES",
-   "campo": "RAMIRO DE MAEZTU 1, INSTITUTO",
-   "categoria": "Alv Fem 2ºaño LIGA MARCO ALDANY - PLATA",
-   "notif": "395568",
-   "buscar": "serracines",
-   "skip": 100
-  },
-  {
-   "ts": 1795883400,
-   "fecha": "28/11/2026",
-   "hora": "17:30",
-   "local": "COSLADA C.B. SERRACINES",
-   "visit": "ABACO 011",
-   "campo": "C.E.I.P. SERRACINES, PABELLON",
-   "categoria": "Cadete Fem. Pref.",
-   "notif": "391557",
-   "buscar": "serracines",
-   "skip": 100
-  },
-  {
-   "ts": 1795886100,
-   "fecha": "28/11/2026",
-   "hora": "18:15",
-   "local": "VILLANUEVA DE LA CAÑADA",
-   "visit": "COSLADA C.B. SERRACINES",
-   "campo": "SANTIAGO APOSTOL, PDVO. MPAL.",
-   "categoria": "Junior Masc. Pref.",
-   "notif": "378665",
-   "buscar": "serracines",
-   "skip": 100
-  },
-  {
-   "ts": 1795889700,
-   "fecha": "28/11/2026",
-   "hora": "19:15",
-   "local": "COSLADA C.B. SERRACINES",
-   "visit": "ARAVACA BASKET AMARILLO",
-   "campo": "C.E.I.P. SERRACINES, PABELLON",
-   "categoria": "Cadete Masc. Pref.",
-   "notif": "390568",
-   "buscar": "serracines",
-   "skip": 100
-  },
-  {
-   "ts": 1795944600,
-   "fecha": "29/11/2026",
-   "hora": "10:30",
-   "local": "COSLADA C.B. SERRACINES",
-   "visit": "CLAUDINA THEVENET JESUS MARIA",
-   "campo": "C.E.I.P. SERRACINES, PABELLON",
-   "categoria": "2ª Div Aut Masc BRONCE",
-   "notif": "398698",
-   "buscar": "serracines",
-   "skip": 100
-  },
   {
    "ts": 1795951800,
    "fecha": "29/11/2026",
@@ -126,13 +54,25 @@
    "ts": 1796067000,
    "fecha": "30/11/2026",
    "hora": "20:30",
-   "local": "NUEVAS GLORIAS",
+   "local": "NUEVAS GLORIAS ",
    "visit": "SERRACINES FEMENINO",
    "campo": "EST. LAS TABLAS 2",
    "categoria": "FreeBasket O35 Femenina",
    "notif": "409853",
    "buscar": "serracines",
    "skip": 100
+  },
+  {
+   "ts": 1796069100,
+   "fecha": "30/11/2026",
+   "hora": "21:05",
+   "local": "LEGENDS VILLA DE LEGANES",
+   "visit": "LOS GAMBRINUS",
+   "campo": "CAJA MAGICA 3",
+   "categoria": "FreeBasket Masculina",
+   "notif": "406927",
+   "buscar": "leganes",
+   "skip": 900
   },
   {
    "ts": 1797280200,
