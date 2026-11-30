@@ -1,16 +1,32 @@
 {
- "version": "1.0.12",
- "files": [
-  "boot.py",
-  "marcador24.py",
-  "gesdeportiva.py",
-  "font_narrow.py",
-  "my_display.py",
-  "modo_fbm.py",
-  "awtrix24.py",
-  "mensajes_fbm.py",
-  "wifi_portal.py",
-  "fbm_http.py",
-  "ajustes_remotos.py"
- ]
+  "version": "1.0.13",
+  "files": [
+    "modo_fbm.py"
+  ],
+  "todos": [
+    "boot.py",
+    "marcador24.py",
+    "gesdeportiva.py",
+    "font_narrow.py",
+    "my_display.py",
+    "modo_fbm.py",
+    "awtrix24.py",
+    "mensajes_fbm.py",
+    "wifi_portal.py",
+    "fbm_http.py",
+    "ajustes_remotos.py"
+  ],
+  "sha": {
+    "boot.py": "2cc92c5ab118cead",
+    "marcador24.py": "6407dac4a4a1a91e",
+    "gesdeportiva.py": "433814a4c94cb3e7",
+    "font_narrow.py": "64db870359cc9c61",
+    "my_display.py": "989a3c497e5a1a78",
+    "modo_fbm.py": "49747b2365b634aa",
+    "awtrix24.py": "07767406e5938063",
+    "mensajes_fbm.py": "e7e4850862945589",
+    "wifi_portal.py": "9ddd8946ff867325",
+    "fbm_http.py": "c416d543ead8df60",
+    "ajustes_remotos.py": "548b5dd824128df2"
+  }
 }

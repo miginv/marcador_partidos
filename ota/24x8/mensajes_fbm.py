@@ -191,12 +191,14 @@ def _brillo():
 
 
 def _revisar():
+    modo_fbm.ota_ok()
     ahora = time.time()
     if not _hora_ok and _sta.isconnected():
         _sync_hora()
     if ahora - _t["ota"] >= OTA_SEG:
         _t["ota"] = ahora
         try:
+            modo_fbm._ota_hecha[0] = False      # aqui si se mira cada OTA_SEG (por http)
             modo_fbm.actualizar()               # si instala algo, reinicia
         except Exception as e:
             print("[OTA] error:", e)

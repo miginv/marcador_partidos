@@ -302,12 +302,11 @@ def _process_awtrix(payload):
 
 
 def download_icon(icon_id):
-    """Descarga un icono de LaMetric si no existe en /ICONS/.
-    Devuelve True si el icono está disponible (ya existía o se descargó), False si falla.
-    Nota: urequests de MicroPython no soporta timeout ni ssl kwarg personalizado;
-    el SSL por defecto (CERT_NONE) es suficiente para HTTPS en el ESP32-C3.
-    """
-    import os, gc
+    """True si /ICONS/<n>.gif queda disponible. Se pide al servidor propio por http
+    (<relay>/iconos/<n>.gif: el GIF de LaMetric, o el PNG convertido), guardando en trozos;
+    por https a LaMetric no quedaba RAM con la API en marcha. Sin servidor, LaMetric.
+    Un icono que falla no se reintenta en 1 h."""
+    import os, gc, time
     import requests
     try:
         os.mkdir("/ICONS")
@@ -316,52 +315,64 @@ def download_icon(icon_id):
     icon_path = "/ICONS/{}.gif".format(icon_id)
     try:
         if os.stat(icon_path)[6] > 0:
-            return True  # Ya existe y no está vacío
-    except:
+            return True
+    except OSError:
         pass
-
-    urls = [
-        "https://developer.lametric.com/content/apps/icon_thumbs/{}.gif".format(icon_id),
-        "https://developer.lametric.com/content/apps/icon_thumbs/{}_icon.gif".format(icon_id),
-    ]
-
-    for url in urls:
-        response = None
-        try:
-            gc.collect()
-            response = requests.get(url, timeout=10)
-            if response.status_code == 200:
-                data = response.content
-                response.close()
-                response = None
-                if len(data) > 10 and data[:3] == b'GIF':
-                    with open(icon_path, 'wb') as f:
-                        f.write(data)
-                    print("Icono {} descargado ({} bytes)".format(icon_id, len(data)))
-                    return True
-                else:
-                    print("Icono {}: contenido invalido, {} bytes, header={}".format(
-                        icon_id, len(data), data[:6]))
-            else:
-                print("Icono {}: HTTP {} en {}".format(icon_id, response.status_code, url))
-                response.close()
-                response = None
-        except Exception as e:
-            print("Error descargando icono {} de {}: {}".format(icon_id, url, e))
-        finally:
-            if response:
-                try:
-                    response.close()
-                except:
-                    pass
-
-    # Registrar como icono no encontrado para no reintentar en cada muestra
+    t = _sin_icono.get(icon_id)
+    if t is not None and time.time() - t < 3600:
+        return False
+    urls = []
     try:
-        with open('/missing_icons.txt', 'a') as mf:
-            mf.write("{}\n".format(icon_id))
+        import modo_fbm
+        r = modo_fbm.relay()
+        if r:
+            urls.append(r[0] + "/iconos/{}.gif?k={}".format(icon_id, r[1]))
     except Exception:
         pass
+    if not urls:
+        urls.append("https://developer.lametric.com/content/apps/icon_thumbs/{}.gif".format(icon_id))
+    for url in urls:
+        gc.collect()
+        try:
+            resp = requests.get(url)
+            try:
+                if resp.status_code != 200:
+                    raise OSError("HTTP %d" % resp.status_code)
+                n = 0
+                with open(icon_path + ".tmp", "wb") as f:
+                    while True:
+                        b = resp.raw.read(1024)
+                        if not b:
+                            break
+                        f.write(b)
+                        n += len(b)
+            finally:
+                resp.close()
+            with open(icon_path + ".tmp", "rb") as f:
+                ok = n > 10 and f.read(3) == b"GIF"
+            if ok:
+                os.rename(icon_path + ".tmp", icon_path)
+                print("[ICONO]", icon_id, n, "bytes")
+                _sin_icono.pop(icon_id, None)
+                return True
+            print("[ICONO]", icon_id, "no es GIF")
+        except Exception as e:
+            print("[ICONO]", icon_id, "fallo:", e)
+        try:
+            os.remove(icon_path + ".tmp")
+        except OSError:
+            pass
+    _sin_icono[icon_id] = time.time()
     return False
+
+
+_sin_icono = {}
+try:
+    import os as _os
+    _os.remove("missing_icons.txt")       # lo llenaba la descarga antigua y nadie lo leia
+    del _os
+except OSError:
+    pass
 
 
 def display_clock_frame(hours, minutes, separator_on):

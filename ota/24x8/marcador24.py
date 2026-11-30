@@ -485,6 +485,8 @@ while True:
 
         if _wlan.isconnected():
             _sin_wifi = None
+
+        modo_fbm.ota_ok()
         p = siguiente()
         # sin partido cerca: modo mensajes (solo si la placa lo tiene y hay hora)
         if _hora_ok and modo_fbm.hay_mensajes():

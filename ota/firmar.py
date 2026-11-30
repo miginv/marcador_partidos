@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepara ota/<canal>/version.json para publicar una version (solo canal 32x8 por ahora).
+"""Prepara ota/<canal>/version.json para publicar una version (canales 32x8 y 24x8).
   python3 ota/firmar.py 32x8 1.0.19
 "todos": los ficheros del canal; "sha": sha256[:16] de cada uno (la placa no instala si no
 coincide); "files": solo modo_fbm.py, para que las placas con la OTA antigua (que no puede con
