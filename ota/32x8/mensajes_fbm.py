@@ -115,6 +115,7 @@ _frame_orig = my_display.display_clock_frame
 
 
 def _revisar():
+    modo_fbm.ota_ok()
     ahora = time.time()
     if ahora - _t["desc"] >= DESCARGA_SEG:
         _t["desc"] = ahora

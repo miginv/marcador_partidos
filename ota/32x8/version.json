@@ -1,6 +1,9 @@
 {
-  "version": "1.0.18",
+  "version": "1.0.19",
   "files": [
+    "modo_fbm.py"
+  ],
+  "todos": [
     "boot.py",
     "marcador_fbm.py",
     "marcador_disp.py",
@@ -14,5 +17,20 @@
     "ajustes_remotos.py",
     "mensajes_remotos.py",
     "pub_marcador.py"
-  ]
+  ],
+  "sha": {
+    "boot.py": "060e36a1dd77738c",
+    "marcador_fbm.py": "e5198042f1d26d98",
+    "marcador_disp.py": "7cda935b65d2d01b",
+    "gesdeportiva.py": "433814a4c94cb3e7",
+    "modo_fbm.py": "49747b2365b634aa",
+    "mensajes_fbm.py": "ee8bd7204024e997",
+    "wifi_portal.py": "9ddd8946ff867325",
+    "font_narrow.py": "64db870359cc9c61",
+    "orientacion.py": "86b805e08e102d82",
+    "fbm_http.py": "cbfc713c7bbcbde1",
+    "ajustes_remotos.py": "9ce10b10a5a1f165",
+    "mensajes_remotos.py": "95c273821d825b62",
+    "pub_marcador.py": "07e360dffb45da4a"
+  }
 }

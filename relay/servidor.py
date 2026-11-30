@@ -21,6 +21,7 @@ pantalla regalada a un equipo sigue solo sus partidos.
   GET /m/<notif>.json lleva ademas "pub" dentro de "m": la publicidad de pub.json para ese
   partido (todos + su pabellon + el partido), ver mensajes.py
   GET /iconos/<n>.json -> icono 8x8 {"p": "rrggbb" x 64} para la publicidad del marcador
+  GET /ota/<canal>/<fichero> -> OTA por http (ficheros de ota/ del repo en la VM)
   GET /iconos/<n>.gif  -> GIF de LaMetric para el modo reloj (se bajan solos la 1a vez a relay/iconos)
 Cada lectura con clave apunta la pantalla en estado_pantallas.json (hora, ip, version "v" y
 modo "m" si la placa los manda).
@@ -167,6 +168,9 @@ def cargar():
             DATOS["/" + f.replace("__", "/")] = h.read()
 
 
+OTA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "ota")
+OTA_OK = re.compile(r"^/ota/(32x8|24x8|16x16)/([A-Za-z0-9_]{1,40}\.(?:py|json|mpy))$")
+
 class H(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.0"     # una peticion por conexion: lo mas sencillo para el ESP32
 
@@ -197,6 +201,14 @@ class H(BaseHTTPRequestHandler):
             d = MSG.icono(ruta)
             tipo = "image/gif" if ruta.endswith(".gif") else "application/json"
             return self._resp(200, d, tipo) if d else self._resp(404, b'{"error":"no"}')
+        m = OTA_OK.match(ruta)
+        if m:
+            # OTA por http para las placas (ficheros del repo en la VM: git pull al publicar)
+            try:
+                with open(os.path.join(OTA_DIR, m.group(1), m.group(2)), "rb") as f:
+                    return self._resp(200, f.read(), "text/plain")
+            except OSError:
+                return self._resp(404, b'{"error":"no"}')
         if ruta == "/ajustes.json":
             try:
                 return self._resp(200, respuesta_ajustes(k))

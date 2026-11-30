@@ -6,20 +6,59 @@
 # Con demo.txt (y demo_anuncio.py) hace solo la demo de mensajes con iconos, sin WiFi.
 # Sin ninguna WiFi guardada al alcance: red abierta "scoreboard" para dar de alta otra.
 import os as _os
+# Vuelta atras de la OTA (ver modo_fbm): si la version recien instalada no confirma que
+# funciona en 3 arranques, se restauran los .bak y no se vuelve a instalar.
+if "ota_prueba.txt" in _os.listdir():
+    try:
+        with open("ota_prueba.txt") as _f:
+            _p = _f.read().split()
+        _n = int(_p[1]) + 1
+        if _n > 3:
+            with open("ota_version.txt") as _f:
+                _mala = _f.read().strip()
+            for _b in _os.listdir():
+                if _b.endswith(".bak"):
+                    try:
+                        _os.remove(_b[:-4])
+                    except OSError:
+                        pass
+                    _os.rename(_b, _b[:-4])
+            for _f, _t in (("ota_version.txt", _p[0]), ("ota_completa.txt", _p[0]), ("ota_mala.txt", _mala)):
+                with open(_f, "w") as _h:
+                    _h.write(_t)
+            _os.remove("ota_prueba.txt")
+            print("[OTA] la", _mala, "no arranca: vuelta a la", _p[0])
+        else:
+            with open("ota_prueba.txt", "w") as _f:
+                _f.write("%s %d" % (_p[0], _n))
+    except Exception as _e:
+        print("[OTA] prueba:", _e)
 if "demo.txt" in _os.listdir() and "demo_anuncio.py" in _os.listdir():
     import demo_anuncio          # modo demo (fotos/anuncio): no vuelve; borrar demo.txt para salir
 if "marcador_fbm.py" in _os.listdir():
-    import modo_fbm
-    import wifi_portal
-    if modo_fbm.leer_modo() == "mensajes":
-        import my_network
-        wifi_portal.asegurar(my_network.get_matrix_id())
-        import mensajes_fbm      # no vuelve: servidor de mensajes
-    else:
-        import network, ubinascii
-        _mac = ubinascii.hexlify(network.WLAN(network.STA_IF).config("mac")).decode()
-        wifi_portal.asegurar("marcador-" + _mac[-4:], "marcador_disp")
-        import marcador_fbm      # no vuelve: bucle del marcador
+    try:
+        import modo_fbm
+        import wifi_portal
+        if modo_fbm.leer_modo() == "mensajes":
+            import my_network
+            wifi_portal.asegurar(my_network.get_matrix_id())
+            try:
+                modo_fbm.actualizar()    # OTA nada mas conectar, con casi toda la RAM libre
+            except Exception as _e:
+                print("[OTA] error:", _e)
+            import mensajes_fbm      # no vuelve: servidor de mensajes
+        else:
+            import network, ubinascii
+            _mac = ubinascii.hexlify(network.WLAN(network.STA_IF).config("mac")).decode()
+            wifi_portal.asegurar("marcador-" + _mac[-4:], "marcador_disp")
+            import marcador_fbm      # no vuelve: bucle del marcador
+    except Exception as _e:
+        # un fallo al cargar no debe dejar la pantalla parada: se reinicia (y cuenta para
+        # la vuelta atras de la OTA). Ctrl-C por USB no es Exception: deja el REPL.
+        import sys, time, machine
+        sys.print_exception(_e)
+        time.sleep(10)
+        machine.reset()
 del _os
 
 import my_display

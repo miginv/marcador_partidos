@@ -152,10 +152,37 @@ def descargar():
 
 
 # ---------- OTA del marcador (no la de la Awtrix: esa pisaria boot.py) ----------
-# En el repo publico: ota/<canal>/version.json = {"version": "1.0.1", "files": [...]}.
-# Se baja todo a .new y solo si han llegado todos se sustituyen y se reinicia.
+# ota/<canal>/version.json = {"version": "1.0.19", "files": ["modo_fbm.py"],
+#                             "todos": [todos los ficheros], "sha": {fichero: sha256[:16]}}
+# Se pide primero al servidor propio por http (<relay>/ota/<canal>/..., sin TLS: mas RAM y sin
+# la cache de 5 min de GitHub) y si falla a GitHub. "files" solo lleva modo_fbm.py: las placas
+# con la OTA antigua (que bajaba cada fichero entero a RAM y no podia con los grandes) se
+# instalan solo esta OTA nueva y en el siguiente arranque esta baja "todos" (ota_completa.txt
+# dice si la version ya esta entera). Se baja todo a .new en trozos, se comprueba la huella y
+# solo si ha llegado todo se sustituye, guardando lo anterior como .bak.
+# Vuelta atras: ota_prueba.txt = "<version anterior> <arranques>". boot.py cuenta los
+# arranques y si la version nueva no llega a ota_ok() en 3 se restauran los .bak y esa version
+# queda en ota_mala.txt para no volver a instalarla.
 OTA_BASE = "https://raw.githubusercontent.com/miginv/marcador_partidos/main/ota/"
 OTA_VERSION_FILE = "ota_version.txt"
+OTA_COMPLETA = "ota_completa.txt"
+OTA_PRUEBA = "ota_prueba.txt"
+OTA_MALA = "ota_mala.txt"
+_ota_hecha = [False]
+_ota_ok = [False]
+
+
+def _leer(fich):
+    try:
+        with open(fich) as f:
+            return f.read().strip()
+    except Exception:
+        return ""
+
+
+def _escribir(fich, txt):
+    with open(fich, "w") as f:
+        f.write(txt)
 
 
 def _canal():
@@ -182,73 +209,132 @@ def version_local():
         return "0.0.0"
 
 
-def actualizar():
-    """Si hay version nueva en GitHub la instala y reinicia. Si no, devuelve False."""
-    import gc
-    import requests
-    base = OTA_BASE + _canal() + "/"
-    gc.collect()
-    try:
-        r = requests.get(base + "version.json", headers={"Cache-Control": "no-cache"})
-        try:
-            if r.status_code != 200:
-                print("[OTA] version.json HTTP", r.status_code)
-                return False
-            remoto = json.loads(r.text)
-        finally:
-            r.close()
-    except Exception as e:
-        print("[OTA] sin version.json:", e)
-        return False
-    local = version_local()
-    nueva = remoto.get("version", "0.0.0")
-    if _ver(nueva) <= _ver(local):
-        print("[OTA] al dia:", local)
-        return False
-    ficheros = remoto.get("files", [])
-    print("[OTA]", local, "->", nueva, ficheros)
-    for fn in ficheros:
+def _get(requests, url):
+    return requests.get(url, headers={"Cache-Control": "no-cache"})
+
+
+def _version_remota(requests, gc):
+    """(base, sufijo, version.json): primero el servidor propio por http, si no GitHub."""
+    r = relay()
+    bases = []
+    if r:
+        bases.append((r[0] + "/ota/" + _canal() + "/", "?k=" + r[1]))
+    bases.append((OTA_BASE + _canal() + "/", ""))
+    for base, suf in bases:
         gc.collect()
         try:
-            # en trozos: con r.content el fichero entero (23 KB) no cabia en RAM junto a TLS
-            n = 0
-            r = requests.get(base + fn, headers={"Cache-Control": "no-cache"})
+            resp = _get(requests, base + "version.json" + suf)
             try:
-                if r.status_code != 200:
-                    raise OSError("HTTP %d" % r.status_code)
-                with open(fn + ".new", "wb") as f:
-                    while True:
-                        b = r.raw.read(1024)
-                        if not b:
-                            break
-                        f.write(b)
-                        n += len(b)
-                b = None
-                for h, v in (getattr(r, "headers", None) or {}).items():
-                    if h.lower() == "content-length" and int(v) != n:
-                        raise OSError("cortado %d/%s" % (n, v))
+                if resp.status_code == 200:
+                    return base, suf, json.loads(resp.text)
+                print("[OTA] version.json HTTP", resp.status_code, base[:24])
             finally:
-                r.close()
+                resp.close()
+        except Exception as e:
+            print("[OTA] sin version.json:", base[:24], e)
+    return None
+
+
+def _bajar(requests, url, destino):
+    """Guarda url en destino en trozos de 1 KB. Devuelve (bytes, sha256[:16] en hex)."""
+    import hashlib
+    import ubinascii
+    h = hashlib.sha256()
+    n = 0
+    r = _get(requests, url)
+    try:
+        if r.status_code != 200:
+            raise OSError("HTTP %d" % r.status_code)
+        with open(destino, "wb") as f:
+            while True:
+                b = r.raw.read(1024)
+                if not b:
+                    break
+                f.write(b)
+                h.update(b)
+                n += len(b)
+        b = None
+        for k, v in (getattr(r, "headers", None) or {}).items():
+            if k.lower() == "content-length" and int(v) != n:
+                raise OSError("cortado %d/%s" % (n, v))
+    finally:
+        r.close()
+    return n, ubinascii.hexlify(h.digest()).decode()[:16]
+
+
+def actualizar():
+    """Si hay version nueva la instala y reinicia. Si no, devuelve False. Una vez por arranque."""
+    if _ota_hecha[0]:
+        return False
+    _ota_hecha[0] = True
+    import gc
+    import requests
+    v = _version_remota(requests, gc)
+    if not v:
+        return False
+    base, suf, remoto = v
+    local = version_local()
+    nueva = remoto.get("version", "0.0.0")
+    todos = remoto.get("todos") or remoto.get("files", [])
+    if nueva == _leer(OTA_MALA):
+        print("[OTA]", nueva, "fallo al arrancar: no se reinstala")
+        return False
+    if _ver(nueva) < _ver(local) or (_ver(nueva) == _ver(local) and
+                                     (not remoto.get("todos") or _leer(OTA_COMPLETA) == nueva)):
+        print("[OTA] al dia:", local)
+        return False
+    if OTA_PRUEBA in os.listdir():
+        print("[OTA] la version", local, "aun no ha arrancado bien: espero")
+        return False
+    sha = remoto.get("sha") or {}
+    print("[OTA]", local, "->", nueva, len(todos), "ficheros de", base[:24])
+    try:
+        for fn in todos:
+            gc.collect()
+            n, h = _bajar(requests, base + fn + suf, fn + ".new")
             if not n:
                 raise OSError("vacio")
+            if fn in sha and sha[fn] != h:
+                raise OSError("huella distinta")
             print("[OTA]", fn, n)
-        except Exception as e:
-            print("[OTA] fallo", fn, e, "-> no se instala nada")
-            for g in ficheros:
-                try:
-                    os.remove(g + ".new")
-                except OSError:
-                    pass
-            return False
-    for fn in ficheros:
-        try:
-            os.remove(fn)
-        except OSError:
-            pass
+    except Exception as e:
+        print("[OTA] fallo", fn, e, "-> no se instala nada")
+        for g in todos:
+            try:
+                os.remove(g + ".new")
+            except OSError:
+                pass
+        return False
+    _escribir(OTA_PRUEBA, "%s 0" % local)
+    hay = os.listdir()
+    for fn in todos:
+        if fn in hay:
+            try:
+                os.remove(fn + ".bak")
+            except OSError:
+                pass
+            os.rename(fn, fn + ".bak")
         os.rename(fn + ".new", fn)
-    with open(OTA_VERSION_FILE, "w") as f:
-        f.write(nueva)
+    _escribir(OTA_VERSION_FILE, nueva)
+    _escribir(OTA_COMPLETA, nueva)
     print("[OTA] instalada", nueva, "-> reinicio")
     import machine
     time.sleep(1)
     machine.reset()
+
+
+def ota_ok():
+    """La version instalada funciona (llamar tras un rato en marcha): fuera la marca y los .bak."""
+    if _ota_ok[0] or time.ticks_ms() < 90000:
+        return
+    _ota_ok[0] = True
+    try:
+        if OTA_PRUEBA not in os.listdir():
+            return
+        os.remove(OTA_PRUEBA)
+        for f in os.listdir():
+            if f.endswith(".bak"):
+                os.remove(f)
+        print("[OTA] version", version_local(), "confirmada")
+    except Exception as e:
+        print("[OTA] ota_ok:", e)
