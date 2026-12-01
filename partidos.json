@@ -1,31 +1,7 @@
 {
- "actualizado": "2026-11-30 17:06",
+ "actualizado": "2026-12-01 13:00",
  "nota": "Borra o anade entradas libremente. La placa usa notif+buscar+skip para localizar el partido; ts = inicio en epoch UTC (segundos).",
  "partidos": [
-  {
-   "ts": 1796067000,
-   "fecha": "30/11/2026",
-   "hora": "20:30",
-   "local": "NUEVAS GLORIAS ",
-   "visit": "SERRACINES FEMENINO",
-   "campo": "EST. LAS TABLAS 2",
-   "categoria": "FreeBasket O35 Femenina",
-   "notif": "409853",
-   "buscar": "serracines",
-   "skip": 100
-  },
-  {
-   "ts": 1796069100,
-   "fecha": "30/11/2026",
-   "hora": "21:05",
-   "local": "LEGENDS VILLA DE LEGANES",
-   "visit": "LOS GAMBRINUS",
-   "campo": "CAJA MAGICA 3",
-   "categoria": "FreeBasket Masculina",
-   "notif": "406927",
-   "buscar": "leganes",
-   "skip": 900
-  },
   {
    "ts": 1796143500,
    "fecha": "01/12/2026",
