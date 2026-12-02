@@ -1,55 +1,7 @@
 {
- "actualizado": "2026-12-01 13:00",
+ "actualizado": "2026-12-02 13:00",
  "nota": "Borra o anade entradas libremente. La placa usa notif+buscar+skip para localizar el partido; ts = inicio en epoch UTC (segundos).",
  "partidos": [
-  {
-   "ts": 1796143500,
-   "fecha": "01/12/2026",
-   "hora": "17:45",
-   "local": "FUNDAL ALCOBENDAS \"A\"",
-   "visit": "VALCUDE ALCOBENDAS",
-   "campo": "MIRAFLORES, PABELLON COLEGIO",
-   "categoria": "Benj Mas 1ºaño LIGA MARCO ALDANY",
-   "notif": "394669",
-   "buscar": "alcobendas",
-   "skip": 1450
-  },
-  {
-   "ts": 1796150700,
-   "fecha": "01/12/2026",
-   "hora": "19:45",
-   "local": "C.B. COSLADA ROJAS",
-   "visit": "VALDELUZ",
-   "campo": "EL PLANTIO, PABELLON (Pista 3)",
-   "categoria": "Cadete Masc. Pref.",
-   "notif": "388075",
-   "buscar": "coslada",
-   "skip": 700
-  },
-  {
-   "ts": 1796153700,
-   "fecha": "01/12/2026",
-   "hora": "20:35",
-   "local": "PBL SUPER SENIOR",
-   "visit": "VIP AUTOMOCION",
-   "campo": "MATER SALVATORIS P3",
-   "categoria": "FreeBasket O45 Masculina",
-   "notif": "410892",
-   "buscar": "senior",
-   "skip": 0
-  },
-  {
-   "ts": 1796155500,
-   "fecha": "01/12/2026",
-   "hora": "21:05",
-   "local": "VILLA DE VALLEKAS VETERANOS",
-   "visit": "LICEO FRANCES PROMESAS",
-   "campo": "CAJA MAGICA 4",
-   "categoria": "FreeBasket O35 Masculina",
-   "notif": "407298",
-   "buscar": "veteranos",
-   "skip": 0
-  },
   {
    "ts": 1796238000,
    "fecha": "02/12/2026",
