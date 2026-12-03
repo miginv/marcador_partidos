@@ -1,43 +1,7 @@
 {
- "actualizado": "2026-12-02 13:00",
+ "actualizado": "2026-12-03 13:00",
  "nota": "Borra o anade entradas libremente. La placa usa notif+buscar+skip para localizar el partido; ts = inicio en epoch UTC (segundos).",
  "partidos": [
-  {
-   "ts": 1796238000,
-   "fecha": "02/12/2026",
-   "hora": "20:00",
-   "local": "CB ARGANZUELA CENTRO VETERANOS",
-   "visit": "FROM LOST TO THE RIVER",
-   "campo": "CAJA MAGICA 1",
-   "categoria": "FreeBasket O35 Masculina",
-   "notif": "409502",
-   "buscar": "veteranos",
-   "skip": 0
-  },
-  {
-   "ts": 1796241900,
-   "fecha": "02/12/2026",
-   "hora": "21:05",
-   "local": " MOSTOLES OLD STARS O45",
-   "visit": "ATOCHA LEGENDS",
-   "campo": "CAJA MAGICA 2",
-   "categoria": "FreeBasket O45 Masculina",
-   "notif": "410835",
-   "buscar": "mostoles",
-   "skip": 900
-  },
-  {
-   "ts": 1796245200,
-   "fecha": "02/12/2026",
-   "hora": "22:00",
-   "local": "SERRACINES MASCULINO A",
-   "visit": "COLOR HABANA",
-   "campo": "RICHMOND P1",
-   "categoria": "FreeBasket O35 Masculina",
-   "notif": "409339",
-   "buscar": "serracines",
-   "skip": 100
-  },
   {
    "ts": 1796324700,
    "fecha": "03/12/2026",
@@ -73,6 +37,42 @@
    "notif": "407379",
    "buscar": "vallekas",
    "skip": 150
+  },
+  {
+   "ts": 1796404500,
+   "fecha": "04/12/2026",
+   "hora": "18:15",
+   "local": "RICOPIA FUNBAL ALCALA CBJA \"A\"",
+   "visit": "MOVISTAR ESTUDIANTES \"A\"",
+   "campo": "JUAN DE AUSTRIA, PABELLON (PISTA CENTRAL)",
+   "categoria": "Infantil Femenino LIGA AHORRAMAS - ORO",
+   "notif": "375950",
+   "buscar": "alcala",
+   "skip": 1600
+  },
+  {
+   "ts": 1796404500,
+   "fecha": "04/12/2026",
+   "hora": "18:15",
+   "local": "RICOPIA FUNBAL ALCALA CBJA",
+   "visit": "C.B. CIUDAD DE MÓSTOLES",
+   "campo": "JUAN DE AUSTRIA, C.P.",
+   "categoria": "Infantil Fem. 1ºaño",
+   "notif": "400088",
+   "buscar": "alcala",
+   "skip": 1600
+  },
+  {
+   "ts": 1796408100,
+   "fecha": "04/12/2026",
+   "hora": "19:15",
+   "local": "RICOPIA FUNBAL ALCALA CBJA \"A\"",
+   "visit": "DISTRITO OLIMPICO PEREZ",
+   "campo": "MIGUEL HERNANDEZ, PABELLON COLEGIO",
+   "categoria": "Alv Mas 2ºaño LIGA MARCO ALDANY - ORO",
+   "notif": "394131",
+   "buscar": "alcala",
+   "skip": 1600
   },
   {
    "ts": 1797280200,
