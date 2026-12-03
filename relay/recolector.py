@@ -263,11 +263,16 @@ def main():
                 if not r:
                     log("[NOG]", k, p.get("local"), "-", p.get("visit"))
                     # la FBM a veces deja de encontrar con una sesion vieja sin dar error
-                    # (30/11: 15 min sin encontrar; con sesion nueva aparecio al momento)
-                    fbm._sid = None
+                    # (30/11: 15 min sin encontrar; con sesion nueva aparecio al momento).
+                    # Solo tras 3 fallos seguidos: la sesion nueva invalida los partidos que
+                    # ya se estan siguiendo (dan marcador vacio y hay que buscarlos otra vez)
+                    st["nog"] = st.get("nog", 0) + 1
+                    if st["nog"] % 3 == 0:
+                        fbm._sid = None
                     st["prox"] = ahora + POLL_ESPERA
                     continue
                 st["hid"], st["al"], st["av"], st["hora"] = r
+                st["nog"] = 0
                 log("[SIGO]", k, st["al"], "-", st["av"], st["hora"])
             try:
                 mk = fbm.get_marcador(st["hid"])
