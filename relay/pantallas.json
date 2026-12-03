@@ -1,0 +1,50 @@
+{
+ "_nota": "Pantallas por su nombre de clave (claves.json). En los 'para' de mensajes.json y fuentes.json vale el nombre, el alias, el host o un grupo. Sin mensajes = firmware que no lee /mensajes.json.",
+ "32x8-a085": {
+  "alias": "pabellon",
+  "host": "matrix_a085e34a2054",
+  "tipo": "32x8 de 1 m, 17 matrices",
+  "donde": "Pabellon de Serracines",
+  "grupos": ["serracines"]
+ },
+ "32x8-34dc": {
+  "alias": "femenino",
+  "host": "matrix_a085e34934dc",
+  "tipo": "32x8, 4 matrices 8x8",
+  "donde": "Equipo femenino O35 de Serracines",
+  "grupos": ["serracines"]
+ },
+ "32x8-8cd0": {
+  "alias": "casa-32x8",
+  "host": "matrix_8cd0b2a8f45d",
+  "tipo": "32x8",
+  "donde": "Casa",
+  "grupos": ["casa"]
+ },
+ "24x8-cadc": {
+  "alias": "casa-24x8",
+  "host": "marcador-cadc",
+  "tipo": "24x8, 3 matrices 8x8",
+  "donde": "Casa",
+  "grupos": ["casa"]
+ },
+ "ulanzi-tc001": {
+  "alias": "ulanzi",
+  "host": "matrix_20e7c82eb694",
+  "tipo": "Ulanzi TC001 (congelada en 1.0.8, sin mensajes)",
+  "donde": "Casa",
+  "grupos": ["casa"]
+ },
+ "16x16-posesion": {
+  "alias": "posesion",
+  "host": "marcador-5f14",
+  "tipo": "16x16 de posesion (sin mensajes)",
+  "grupos": []
+ },
+ "8266-9060": {
+  "alias": "esp8266",
+  "host": "marcador-9060",
+  "tipo": "ESP8266, 4 matrices (sin mensajes)",
+  "grupos": []
+ }
+}

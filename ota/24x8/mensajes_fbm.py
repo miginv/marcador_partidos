@@ -14,6 +14,7 @@ import my_display
 import awtrix24
 import my_shared
 import ajustes_remotos
+import mensajes_remotos
 
 COLA_MAX = 10
 REVISAR_SEG = 60
@@ -23,7 +24,8 @@ OTA_SEG = 6 * 3600
 
 _sta = network.WLAN(network.STA_IF)
 _cola = []
-_t = {"rev": 0, "desc": 0, "ok": 0, "ota": 0}
+_t = {"rev": 0, "desc": 0, "ok": 0, "ota": 0, "msg": 0}
+MENSAJES_SEG = 5 * 60      # /mensajes.json del servidor (avisos, tiempo, lluvia...)
 _hora_ok = False
 
 # ---------- hora ----------
@@ -202,6 +204,12 @@ def _revisar():
             modo_fbm.actualizar()               # si instala algo, reinicia
         except Exception as e:
             print("[OTA] error:", e)
+    if ahora - _t["msg"] >= MENSAJES_SEG:
+        _t["msg"] = ahora
+        mensajes_remotos.bajar()
+    if not _cola:
+        for _p in mensajes_remotos.tocan():
+            _cola.append(_p)
     if ahora - _t["desc"] >= DESCARGA_SEG:
         _t["desc"] = ahora
         if modo_fbm.descargar():

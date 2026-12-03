@@ -2,8 +2,10 @@
 ninguno va al repo; se releen solos al cambiar).
 
 mensajes.json -> modo reloj (fuera de partido):
-  {"grupos": {"serracines": ["Pantalla 34dc", "Pantalla a085"]},
-   "todas": [ {mensaje}, ... ], "<grupo>": [...], "<nombre de pantalla>": [...]}
+  {"grupos": {"amigos": ["femenino", "casa-24x8"]},          (opcional, ademas de pantallas.json)
+   "todas": [ {mensaje}, ... ], "<grupo>": [...], "<nombre, alias o host>": [...]}
+  Los nombres, alias, hosts y grupos de cada pantalla estan en pantallas.json. Ademas se
+  anaden los mensajes que generan las fuentes de datos (fuentes.py: lluvia, tiempo, prevision).
   mensaje: {"id": "bar1", "texto": "Bar X: 2x1", "icono": 1234, "color": "#FFAA00",
             "repetir_min": 10, "urgente": false,
             "desde": "2026-12-01 18:00", "hasta": "2026-12-01 23:00",   (opcionales)
@@ -120,14 +122,45 @@ def _respuesta(lista):
     return v, lista
 
 
+def pantallas():
+    """pantallas.json: nombre -> {alias, host, tipo, donde, grupos}."""
+    return {k: v for k, v in _leer("pantallas.json", {}).items() if isinstance(v, dict)}
+
+
+def es_para(nombre, para, grupos_extra=None):
+    """True si 'para' (texto o lista: "todas", nombre, alias, host o grupo) incluye la pantalla."""
+    if isinstance(para, str):
+        para = [para]
+    p = pantallas().get(nombre or "", {})
+    mios = {x.lower() for x in [nombre or "", p.get("alias", ""), p.get("host", "")] + list(p.get("grupos", [])) if x}
+    for g, lista in (grupos_extra or {}).items():
+        if nombre in lista or (mios & {str(x).lower() for x in lista}):
+            mios.add(g.lower())
+    for x in para or []:
+        x = str(x).lower()
+        if x in ("todas", "todos", "*") or x in mios:
+            return True
+    return False
+
+
 def mensajes_de(nombre):
+    """Mensajes del modo reloj para la pantalla: los de mensajes.json cuya clave sea "todas",
+    su nombre, alias, host o un grupo suyo (de pantallas.json o de "grupos" de mensajes.json),
+    mas los que generan las fuentes (fuentes.py)."""
     d = _leer("mensajes.json", {})
-    partes = list(d.get("todas", []))
-    for g, pantallas in d.get("grupos", {}).items():
-        if nombre and nombre in pantallas:
-            partes += d.get(g, [])
-    if nombre:
-        partes += d.get(nombre, [])
+    grupos = d.get("grupos", {}) if isinstance(d.get("grupos"), dict) else {}
+    partes = []
+    for clave, lista in d.items():
+        if clave != "grupos" and isinstance(lista, list) and es_para(nombre, clave, grupos):
+            partes += lista
+    try:
+        import fuentes
+        fuentes.iniciar()
+        for para, m in fuentes.generar():
+            if es_para(nombre, para, grupos):
+                partes.append(m)
+    except Exception as e:
+        print("fuentes:", e, flush=True)
     t = ahora()
     vistos = {}
     for x in partes:

@@ -1,0 +1,5 @@
+{
+ "estacion": {"para": ["todas"], "pws": "IRIBAT2"},
+ "tiempo": {"para": ["todas"], "ciudad": "Ribatejada,es", "appid": "<clave de OpenWeatherMap>"},
+ "prevision": {"para": ["todas"], "lat": 40.667, "lon": -3.383}
+}
