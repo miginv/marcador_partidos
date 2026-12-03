@@ -277,8 +277,13 @@ def main():
                 st["hid"] = None
                 st["prox"] = ahora + 10
                 continue
-            if not mk:
-                st["hid"] = None          # sesion caducada: se vuelve a buscar
+            if not mk or not mk.get("estado"):
+                # sesion caducada: la FBM da el marcador vacio (0-0, Q1, sin estado) sin error.
+                # 03/12: publicaba 0-0 con el partido 22-16 en el Q2. Sesion nueva y se busca otra vez
+                if mk is not None:
+                    log("[VACIO]", k, "marcador sin estado: sesion nueva")
+                fbm._sid = None
+                st["hid"] = None
                 st["prox"] = ahora + 10
                 continue
             periodo(p, mk)
