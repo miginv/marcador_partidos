@@ -27,13 +27,13 @@ DIAS = ["LUN", "MAR", "MIE", "JUE", "VIE", "SAB", "DOM"]
 
 DEFECTO = {
     "estacion": {"activa": True, "para": ["todas"], "pws": "IRIBAT2", "cada_min": 10,
-                 "repetir_min": 10, "color": [0, 120, 255], "min_tasa": 0.2, "min_total": 1.0,
+                 "repetir_min": 10, "color": [0, 120, 255], "min_tasa": 0.2, "min_total": 0.2,
                  "urgente_tasa": 2.0},
     "tiempo": {"activa": True, "para": ["todas"], "ciudad": "Ribatejada,es", "appid": "",
-               "cada_min": 30, "repetir_min": 30, "color": [0, 120, 255]},
+               "cada_min": 30, "repetir_min": 10, "color": [0, 120, 255]},
     "prevision": {"activa": True, "para": ["todas"], "lat": 40.667, "lon": -3.383,
-                  "cada_min": 60, "repetir_min": 60, "color": [0, 200, 120],
-                  "aviso_horas": 3, "aviso_prob": 60, "aviso_repetir_min": 15},
+                  "cada_min": 60, "repetir_min": 10, "color": [0, 200, 120],
+                  "aviso_horas": 3, "aviso_prob": 60, "aviso_repetir_min": 10},
 }
 ICONO = {"temp": 2422, "cielo": 26013, "lluvia": 160, "total": 1167, "viento": 3363}
 _datos = {}        # fuente -> (time.time(), datos)
@@ -175,11 +175,11 @@ def generar(ahora=None):
         ce = c["estacion"]
         if e["tasa"] >= ce["min_tasa"]:
             llueve = True
-            r.append((ce["para"], _msg("estacion", "LLUEVE %s MM/H, HOY %s MM" % (e["tasa"], e["total"]),
+            r.append((ce["para"], _msg("estacion", "LLUEVE %s L/M2 H, HOY %s L/M2" % (e["tasa"], e["total"]),
                                        ICONO["lluvia"], ce, urgente=e["tasa"] >= ce["urgente_tasa"])))
         elif e["total"] >= ce["min_total"]:
-            r.append((ce["para"], _msg("estacion", "HOY HA LLOVIDO %s MM" % e["total"],
-                                       ICONO["total"], ce, repetir=max(ce["repetir_min"], 60))))
+            r.append((ce["para"], _msg("estacion", "HOY HA LLOVIDO %s L/M2" % e["total"],
+                                       ICONO["total"], ce)))
     t = vigente("tiempo")
     if t:
         ct = c["tiempo"]
