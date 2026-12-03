@@ -58,9 +58,10 @@ def config():
 
 
 def _limpia(t):
-    """Mayusculas sin tildes (la fuente de las pantallas no las tiene); el grado se queda."""
+    """Minusculas (ocupan menos) sin tildes (la fuente de las pantallas no las tiene); el
+    grado se queda."""
     t = "".join(ch for ch in unicodedata.normalize("NFD", str(t)) if unicodedata.category(ch) != "Mn")
-    return t.upper().replace("°", "º")
+    return t.lower().replace("°", "º")
 
 
 def _get(url, timeout=20):
