@@ -15,6 +15,7 @@ mensajes.json -> modo reloj (fuera de partido):
 
 pub.json -> publicidad durante el partido, se mete en /m/<notif>.json como m.pub:
   {"todos": [ {anuncio}, ... ],
+   "equipo": {"SERRACINES": [ ... ]},        (partidos con ese texto en local o visitante)
    "campo": {"C.E.I.P. SERRACINES, PABELLON": [ ... ]},
    "partido": {"389758": [ ... ]}}
   anuncio: {"id": "a1", "texto": "Patrocina: Ferreteria Lopez", "icono": 1234,
@@ -174,15 +175,20 @@ def mensajes_de(nombre):
 def pub_de(notif, lista_partidos=None):
     d = _leer("pub.json", {})
     campo = None
+    equipos = ""
     if lista_partidos:
         try:
             for p in json.loads(lista_partidos).get("partidos", []):
                 if str(p.get("notif")) == notif:
                     campo = p.get("campo")
+                    equipos = (p.get("local", "") + "|" + p.get("visit", "")).upper()
                     break
         except Exception:
             pass
     partes = list(d.get("todos", []))
+    for eq, lista in d.get("equipo", {}).items():       # "SERRACINES": en sus partidos
+        if equipos and eq.upper() in equipos:
+            partes += lista
     if campo:
         partes += d.get("campo", {}).get(campo, [])
     partes += d.get("partido", {}).get(notif, [])
