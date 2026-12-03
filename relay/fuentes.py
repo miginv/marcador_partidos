@@ -2,7 +2,8 @@
 
   estacion  -> lluvia de la estacion de Wunderground (IRIBAT2, Ribatejada; la de auto_rain.py)
   tiempo    -> tiempo actual de OpenWeatherMap (Ribatejada; la de weather_awtrix.py, con su appid)
-  prevision -> prevision del dia de Open-Meteo y aviso si va a llover en las proximas horas
+  prevision -> prevision de hoy (hasta las 20:00) y de manana (temperaturas y mm de lluvia) de
+               Open-Meteo, y aviso si va a llover en las proximas horas
 
 Se configuran en relay/fuentes.json (no va al repo: lleva el appid; ver fuentes.ejemplo.json).
 Lo que no se ponga se queda con el valor de DEFECTO. "para": a quien le llega, por nombre,
@@ -95,7 +96,7 @@ def _leer_tiempo(c):
 def _leer_prevision(c):
     q = urllib.parse.urlencode({
         "latitude": c["lat"], "longitude": c["lon"], "timezone": "Europe/Madrid", "forecast_days": 2,
-        "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code",
+        "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,weather_code",
         "hourly": "precipitation_probability,precipitation"})
     return json.loads(_get("https://api.open-meteo.com/v1/forecast?" + q))
 
@@ -191,14 +192,20 @@ def generar(ahora=None):
         cp = c["prevision"]
         try:
             dd = p["daily"]
-            i = 1 if ahora.hour >= 20 else 0          # por la noche, la de manana
-            dia = "HOY" if i == 0 else DIAS[(ahora.weekday() + 1) % 7]
-            prob = dd["precipitation_probability_max"][i] or 0
-            txt = "%s %s/%sº %s" % (dia, round(dd["temperature_2m_min"][i]), round(dd["temperature_2m_max"][i]),
-                                    _cielo(dd["weather_code"][i]))
-            if prob >= 20:
-                txt += " LLUVIA %s%%" % prob
-            r.append((cp["para"], _msg("prevision", txt, ICONO["lluvia"] if prob >= 40 else ICONO["cielo"], cp)))
+            if ahora.hour < 20:                       # la de hoy, hasta las 20:00
+                prob = dd["precipitation_probability_max"][0] or 0
+                txt = "HOY %s/%sº %s" % (round(dd["temperature_2m_min"][0]), round(dd["temperature_2m_max"][0]),
+                                         _cielo(dd["weather_code"][0]))
+                if prob >= 20:
+                    txt += " LLUVIA %s%%" % prob
+                r.append((cp["para"], _msg("prevision", txt, ICONO["lluvia"] if prob >= 40 else ICONO["cielo"], cp)))
+            # la de manana, siempre: temperaturas y, si llueve, los mm previstos
+            mm = round(dd.get("precipitation_sum", [0, 0])[1] or 0, 1)
+            txt = "%s %s/%sº" % (DIAS[(ahora.weekday() + 1) % 7], round(dd["temperature_2m_min"][1]),
+                                  round(dd["temperature_2m_max"][1]))
+            if mm >= 0.1:
+                txt += " LLUVIA %sMM" % mm
+            r.append((cp["para"], _msg("prevision-manana", txt, ICONO["lluvia"] if mm >= 0.1 else ICONO["temp"], cp)))
             if not llueve:
                 h = p["hourly"]
                 ya = ahora.strftime("%Y-%m-%dT%H:00")
