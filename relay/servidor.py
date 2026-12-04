@@ -17,6 +17,9 @@ pantalla regalada a un equipo sigue solo sus partidos.
   (AES-256-CBC + firma, ver ota/32x8/ajustes_remotos.py) y solo si la clave tiene secreto.
   "equipos" en ajustes.json tambien filtra /partidos.json, como en claves.json.
 "no_molestar": {"desde": "23:00", "hasta": "08:00", "brillo": 1} tambien va en ajustes.json.
+"horario_brillo": [{"desde": "09:00", "hasta": "21:00", "brillo": 40}] (hora de Madrid) lo
+  resuelve el servidor: dentro de una franja manda ese brillo (reloj y marcador) y fuera el
+  "brillo"/"brillo_marcador" normal. Sin tocar la placa y sin silenciar mensajes como no_molestar.
   GET /mensajes.json?k=<clave> -> mensajes para el modo reloj, de mensajes.json (ver mensajes.py)
   GET /m/<notif>.json lleva ademas "pub" dentro de "m": la publicidad de pub.json para ese
   partido (todos + su pabellon + el partido), ver mensajes.py
@@ -49,7 +52,7 @@ CLAVES_FICH = os.path.join(DIR, "claves.json")
 _claves = {"mtime": None, "obligatoria": False, "claves": {}, "equipos": {}, "secretos": {}}
 AJUSTES_FICH = os.path.join(DIR, "ajustes.json")
 _ajustes = {"mtime": None, "d": {}}
-CAMPOS = ("brillo", "brillo_marcador", "wifis", "equipos", "no_molestar")
+CAMPOS = ("brillo", "brillo_marcador", "wifis", "equipos", "no_molestar", "horario_brillo")
 import mensajes as MSG
 LIMITE_MIN = 120
 _uso = {}             # ip -> [minuto, peticiones]
@@ -118,9 +121,29 @@ def cifrar(datos, secreto):
     return base64.b64encode(iv + ct + tag).decode()
 
 
+def _franja_brillo(horario, ahora=None):
+    """Brillo de la franja de horario_brillo en la que cae la hora de Madrid, o None."""
+    import datetime
+    from zoneinfo import ZoneInfo
+    ahora = ahora or datetime.datetime.now(ZoneInfo("Europe/Madrid"))
+    m = ahora.hour * 60 + ahora.minute
+    for f in horario if isinstance(horario, list) else [horario]:
+        try:
+            a, b = [int(x[:2]) * 60 + int(x[3:5]) for x in (f["desde"], f["hasta"])]
+            if (a <= m < b) if a <= b else (m >= a or m < b):
+                return int(f["brillo"])
+        except Exception:
+            continue
+    return None
+
+
 def respuesta_ajustes(k):
     import hashlib
     a = ajustes_de(k)
+    h = a.pop("horario_brillo", None)
+    b = _franja_brillo(h) if h else None
+    if b:
+        a["brillo"] = a["brillo_marcador"] = b
     a.pop("equipos", None)                 # eso lo aplica el servidor, no la placa
     secreto = claves()["secretos"].get(k)
     if not secreto:
