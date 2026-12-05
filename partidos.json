@@ -1,43 +1,7 @@
 {
- "actualizado": "2026-12-04 16:28",
+ "actualizado": "2026-12-05 13:00",
  "nota": "Borra o anade entradas libremente. La placa usa notif+buscar+skip para localizar el partido; ts = inicio en epoch UTC (segundos).",
  "partidos": [
-  {
-   "ts": 1796404500,
-   "fecha": "04/12/2026",
-   "hora": "18:15",
-   "local": "RICOPIA FUNBAL ALCALA CBJA \"A\"",
-   "visit": "MOVISTAR ESTUDIANTES \"A\"",
-   "campo": "JUAN DE AUSTRIA, PABELLON (PISTA CENTRAL)",
-   "categoria": "Infantil Femenino LIGA AHORRAMAS - ORO",
-   "notif": "375950",
-   "buscar": "alcala",
-   "skip": 1600
-  },
-  {
-   "ts": 1796404500,
-   "fecha": "04/12/2026",
-   "hora": "18:15",
-   "local": "RICOPIA FUNBAL ALCALA CBJA",
-   "visit": "C.B. CIUDAD DE MÓSTOLES",
-   "campo": "JUAN DE AUSTRIA, C.P.",
-   "categoria": "Infantil Fem. 1ºaño",
-   "notif": "400088",
-   "buscar": "alcala",
-   "skip": 1600
-  },
-  {
-   "ts": 1796408100,
-   "fecha": "04/12/2026",
-   "hora": "19:15",
-   "local": "RICOPIA FUNBAL ALCALA CBJA \"A\"",
-   "visit": "DISTRITO OLIMPICO PEREZ",
-   "campo": "MIGUEL HERNANDEZ, PABELLON COLEGIO",
-   "categoria": "Alv Mas 2ºaño LIGA MARCO ALDANY - ORO",
-   "notif": "394131",
-   "buscar": "alcala",
-   "skip": 1600
-  },
   {
    "ts": 1796486400,
    "fecha": "05/12/2026",
