@@ -1,43 +1,7 @@
 {
- "actualizado": "2026-12-05 13:00",
+ "actualizado": "2026-12-06 13:00",
  "nota": "Borra o anade entradas libremente. La placa usa notif+buscar+skip para localizar el partido; ts = inicio en epoch UTC (segundos).",
  "partidos": [
-  {
-   "ts": 1796486400,
-   "fecha": "05/12/2026",
-   "hora": "17:00",
-   "local": "FUNDAL ALCOBENDAS",
-   "visit": "RECUCYM BAZU",
-   "campo": "ANTELA PARADA, PABELLON (PISTA CENTRAL)",
-   "categoria": "TERCERA FEB",
-   "notif": "374177",
-   "buscar": "alcobendas",
-   "skip": 1500
-  },
-  {
-   "ts": 1796495400,
-   "fecha": "05/12/2026",
-   "hora": "19:30",
-   "local": "C.B. GETAFE",
-   "visit": "CLUB BALONCESTO TOLEDO BASKET",
-   "campo": "JUAN DE LA CIERVA, PABELLON PISTA CENTRAL",
-   "categoria": "SEGUNDA FEB",
-   "notif": "374056",
-   "buscar": "getafe",
-   "skip": 950
-  },
-  {
-   "ts": 1796495400,
-   "fecha": "05/12/2026",
-   "hora": "19:30",
-   "local": "GRUPO INTERBUS ALCOBENDAS",
-   "visit": "DPES-SUMIALKI CB CIUDAD DE MOSTOLES",
-   "campo": "ANTELA PARADA, PABELLON (PISTA CENTRAL)",
-   "categoria": "L.F. - 2",
-   "notif": "373947",
-   "buscar": "mostoles",
-   "skip": 900
-  },
   {
    "ts": 1797280200,
    "fecha": "14/12/2026",
