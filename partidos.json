@@ -1,7 +1,19 @@
 {
- "actualizado": "2026-12-06 13:00",
+ "actualizado": "2026-12-07 13:00",
  "nota": "Borra o anade entradas libremente. La placa usa notif+buscar+skip para localizar el partido; ts = inicio en epoch UTC (segundos).",
  "partidos": [
+  {
+   "ts": 1796753700,
+   "fecha": "08/12/2026",
+   "hora": "19:15",
+   "local": "BALONCESTO ALCALA",
+   "visit": "JANSEN BT \"A\"",
+   "campo": "EL JUNCAL, PABELLON",
+   "categoria": "Infantil Femenino LIGA AHORRAMAS - PLATA/BRONCE",
+   "notif": "376040",
+   "buscar": "alcala",
+   "skip": 1600
+  },
   {
    "ts": 1797280200,
    "fecha": "14/12/2026",
