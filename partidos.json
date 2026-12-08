@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-07 13:00",
+ "actualizado": "2026-12-08 13:00",
  "nota": "Borra o anade entradas libremente. La placa usa notif+buscar+skip para localizar el partido; ts = inicio en epoch UTC (segundos).",
  "partidos": [
   {
@@ -13,6 +13,42 @@
    "notif": "376040",
    "buscar": "alcala",
    "skip": 1600
+  },
+  {
+   "ts": 1796833800,
+   "fecha": "09/12/2026",
+   "hora": "17:30",
+   "local": "GSD BALONCESTO ALCALA \"A\"",
+   "visit": "GSD BALONCESTO ALCALA \"C\"",
+   "campo": "GREDOS SAN DIEGO ALCALA, COLEGIO (Techado)",
+   "categoria": "Benj Mas 1ºaño LIGA MARCO ALDANY",
+   "notif": "394702",
+   "buscar": "alcala",
+   "skip": 1600
+  },
+  {
+   "ts": 1796842800,
+   "fecha": "09/12/2026",
+   "hora": "20:00",
+   "local": "GMADRID NOSOTROS",
+   "visit": "CB ARGANZUELA CENTRO VETERANOS",
+   "campo": "CAJA MAGICA 4",
+   "categoria": "FreeBasket O35 Masculina",
+   "notif": "406525",
+   "buscar": "veteranos",
+   "skip": 0
+  },
+  {
+   "ts": 1796843700,
+   "fecha": "09/12/2026",
+   "hora": "20:15",
+   "local": "C.B. GETAFE",
+   "visit": "SPANISH BASKETBALL ACADEMY",
+   "campo": "JUAN DE LA CIERVA, PABELLON PISTA CENTRAL",
+   "categoria": "SEGUNDA FEB",
+   "notif": "374052",
+   "buscar": "getafe",
+   "skip": 950
   },
   {
    "ts": 1797280200,
