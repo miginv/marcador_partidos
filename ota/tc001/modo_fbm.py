@@ -102,6 +102,9 @@ def partido_cercano():
     return None
 
 
+ERROR = [""]
+
+
 def descargar(url=None):
     """Baja la lista (GitHub, o la url que se pase: el servidor propio) a partidos.json."""
     import gc
@@ -119,6 +122,7 @@ def descargar(url=None):
         try:
             if r.status_code != 200:
                 print("[MODO] lista HTTP", r.status_code)
+                ERROR[0] = "HTTP%d" % r.status_code
                 return False
             txt = r.text
         finally:
@@ -129,6 +133,7 @@ def descargar(url=None):
         return True
     except Exception as e:
         print("[MODO] fallo descarga:", e)
+        ERROR[0] = repr(e)
         return False
     finally:
         gc.collect()

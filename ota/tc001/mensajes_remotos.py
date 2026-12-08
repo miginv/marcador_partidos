@@ -11,6 +11,7 @@ import gc
 
 FICH = "mensajes_remotos.json"
 _ultimo = {}          # id -> time.time() de la ultima vez que se encolo
+DIAG = {}             # diagnostico que se manda al servidor con cada peticion (&d=...)
 
 
 def _relay():
@@ -23,6 +24,14 @@ def _relay():
     except Exception as e:
         print("[MENSAJES] relay:", e)
     return None
+
+
+def _diag():
+    try:
+        DIAG["mem"] = gc.mem_free()
+        return "&d=" + ",".join("%s:%s" % (k, str(v).replace(" ", "_")[:40]) for k, v in DIAG.items())
+    except Exception:
+        return ""
 
 
 def leer():
@@ -41,7 +50,7 @@ def bajar():
     gc.collect()
     try:
         import requests
-        resp = requests.get(r[0] + "/mensajes.json?k=" + r[1] + "&m=mensajes")
+        resp = requests.get(r[0] + "/mensajes.json?k=" + r[1] + "&m=mensajes" + _diag())
         try:
             if resp.status_code != 200:
                 return False

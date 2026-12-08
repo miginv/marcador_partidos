@@ -240,15 +240,21 @@ if _rel.get("url") and _rel.get("auto"):
             try:
                 if ahora - _t["lista"] >= 15 * 60:
                     _k = _rel.get("clave", "")
+                    gc.collect()
                     if modo_fbm.descargar(_rel["url"] + "/partidos.json" + ("?k=" + _k if _k else "")):
                         _t["lista"] = ahora
+                        mensajes_remotos.DIAG["lista"] = "ok"
+                    else:
+                        mensajes_remotos.DIAG["lista"] = "fallo-" + modo_fbm.ERROR[0]
                 if modo_fbm.partido_cercano():
                     modo_fbm.cambiar("marcador")
             except Exception as e:
                 print("[MODO] error revisando:", e)
+                mensajes_remotos.DIAG["modo"] = repr(e)
         return _frame_orig(*a, **k)
 
     my_display.display_clock_frame = _frame
+    mensajes_remotos.DIAG["auto"] = 1
 
 my_display.process_awtrix({
     "text": "{} {}".format(my_network.get_ip(), my_network.get_hostname()),
