@@ -116,6 +116,11 @@ def bajar_icono(icon_id):
     t = _sin_icono.get(icon_id)
     if t is not None and time.time() - t < 3600:
         return False
+    try:                       # sitio en la flash: fuera los iconos mas antiguos
+        import gif8
+        gif8.limpiar([m.get("icono") for m in leer().get("mensajes", [])] + [icon_id])
+    except Exception as e:
+        print("[ICONO] limpieza:", e)
     import ajustes_remotos
     r = ajustes_remotos._relay()
     if not r:

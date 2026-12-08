@@ -11,6 +11,8 @@ import gc
 
 FICH = "mensajes_remotos.json"
 _ultimo = {}          # id -> time.time() de la ultima vez que se encolo
+# iconos de auto_power: no se borran nunca al hacer sitio
+AUTO_POWER = ("858", "2012", "61396", "34394", "1545", "55027", "2422", "32930", "55274", "8644")
 DIAG = {}             # diagnostico que se manda al servidor con cada peticion (&d=...)
 
 
@@ -136,6 +138,11 @@ def bajar_icono(icon_id):
     t = _sin_icono.get(icon_id)
     if t is not None and time.time() - t < 3600:
         return False
+    try:                       # sitio en la flash: fuera los iconos mas antiguos
+        import gif8
+        gif8.limpiar([m.get("icono") for m in leer().get("mensajes", [])] + [icon_id] + list(AUTO_POWER))
+    except Exception as e:
+        print("[ICONO] limpieza:", e)
     r = _relay()
     if not r:
         return False

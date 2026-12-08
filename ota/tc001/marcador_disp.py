@@ -167,18 +167,23 @@ def scroll_texto(text, color, segundos=5, y=3):
             time.sleep_ms(espera)
 
 
-def scroll_pub(text, color, icono=None, ms_paso=45):
-    """Anuncio: icono 8x8 fijo a la izquierda (192 bytes RGB, fila a fila) y el texto en
-    scroll por la derecha hasta salir por el icono."""
+def scroll_pub(text, color, icono=None, ms_paso=45, ms_icono=0):
+    """Anuncio: icono 8x8 a la izquierda (192 bytes RGB por fotograma, fila a fila; si hay
+    varios fotogramas se anima cada ms_icono) y el texto en scroll por la derecha."""
     x0 = 9 if icono else 0
     w = sum(_ancho_scroll(c) + 1 for c in text) - 1
     bri = _bri()
     c = (int(color[0] * bri), int(color[1] * bri), int(color[2] * bri))
+    nf = len(icono) // 192 if icono else 0
     ic = None
-    if icono:
-        ic = [(int(icono[i] * bri), int(icono[i + 1] * bri), int(icono[i + 2] * bri))
-              for i in range(0, 192, 3)]
+    t0 = time.ticks_ms()
     for k in range(w + WIDTH - x0 + 1):
+        if nf:
+            f = (time.ticks_diff(time.ticks_ms(), t0) // ms_icono) % nf if nf > 1 and ms_icono else 0
+            if ic is None or f != ic[0]:
+                o = 192 * f
+                ic = (f, [(int(icono[o + i] * bri), int(icono[o + i + 1] * bri), int(icono[o + i + 2] * bri))
+                          for i in range(0, 192, 3)])
         fb.fill(0)
         x = WIDTH - k
         for ch in text:
@@ -191,7 +196,7 @@ def scroll_pub(text, color, icono=None, ms_paso=45):
                     np[led_index(xx, y)] = c
             if ic:
                 for xx in range(8):
-                    np[led_index(xx, y)] = ic[y * 8 + xx]
+                    np[led_index(xx, y)] = ic[1][y * 8 + xx]
         np.write()
         time.sleep_ms(ms_paso)
     clear()

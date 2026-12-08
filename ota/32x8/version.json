@@ -1,5 +1,5 @@
 {
-  "version": "1.0.19",
+  "version": "1.0.20",
   "files": [
     "modo_fbm.py"
   ],
@@ -16,12 +16,13 @@
     "fbm_http.py",
     "ajustes_remotos.py",
     "mensajes_remotos.py",
-    "pub_marcador.py"
+    "pub_marcador.py",
+    "gif8.py"
   ],
   "sha": {
     "boot.py": "060e36a1dd77738c",
     "marcador_fbm.py": "e5198042f1d26d98",
-    "marcador_disp.py": "7cda935b65d2d01b",
+    "marcador_disp.py": "9698360f7848a2fc",
     "gesdeportiva.py": "433814a4c94cb3e7",
     "modo_fbm.py": "49747b2365b634aa",
     "mensajes_fbm.py": "ee8bd7204024e997",
@@ -30,7 +31,8 @@
     "orientacion.py": "86b805e08e102d82",
     "fbm_http.py": "cbfc713c7bbcbde1",
     "ajustes_remotos.py": "9ce10b10a5a1f165",
-    "mensajes_remotos.py": "95c273821d825b62",
-    "pub_marcador.py": "07e360dffb45da4a"
+    "mensajes_remotos.py": "fd1d012880bd39de",
+    "pub_marcador.py": "e4b9d179aa910944",
+    "gif8.py": "7193f7c57f0737c0"
   }
 }
