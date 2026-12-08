@@ -1,5 +1,5 @@
 {
- "version": "1.0.8",
+ "version": "1.0.9",
  "files": [
   "boot.py",
   "hw_tc001.py",
@@ -14,6 +14,8 @@
   "marcador_fbm.py",
   "modo_fbm.py",
   "font_narrow.py",
-  "fbm_http.py"
+  "fbm_http.py",
+  "pub_marcador.py",
+  "mensajes_remotos.py"
  ]
 }

@@ -5,35 +5,45 @@
   "host": "matrix_a085e34a2054",
   "tipo": "32x8 de 1 m, 17 matrices",
   "donde": "Pabellon de Serracines",
-  "grupos": ["serracines"]
+  "grupos": [
+   "serracines"
+  ]
  },
  "32x8-34dc": {
   "alias": "femenino",
   "host": "matrix_a085e34934dc",
   "tipo": "32x8, 4 matrices 8x8",
   "donde": "Equipo femenino O35 de Serracines",
-  "grupos": ["serracines"]
+  "grupos": [
+   "serracines"
+  ]
  },
  "32x8-8cd0": {
   "alias": "casa-32x8",
   "host": "matrix_8cd0b2a8f45d",
   "tipo": "32x8",
   "donde": "Casa",
-  "grupos": ["casa"]
+  "grupos": [
+   "casa"
+  ]
  },
  "24x8-cadc": {
   "alias": "casa-24x8",
   "host": "marcador-cadc",
   "tipo": "24x8, 3 matrices 8x8",
   "donde": "Casa",
-  "grupos": ["casa"]
+  "grupos": [
+   "casa"
+  ]
  },
  "ulanzi-tc001": {
   "alias": "ulanzi",
   "host": "matrix_20e7c82eb694",
-  "tipo": "Ulanzi TC001 (congelada en 1.0.8, sin mensajes)",
+  "tipo": "Ulanzi TC001 (desde 1.0.9: publicidad en el marcador y mensajes del servidor en el reloj)",
   "donde": "Casa",
-  "grupos": ["casa"]
+  "grupos": [
+   "casa"
+  ]
  },
  "16x16-posesion": {
   "alias": "posesion",

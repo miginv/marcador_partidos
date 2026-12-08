@@ -17,7 +17,9 @@ OTA_VERSION_FILE = "ota_version.txt"
 ICONS_PENDIENTES = "icons_pendientes.txt"
 # iconos que manda auto_power: se tienen siempre en /ICONS
 ICONOS_AUTO_POWER = ("858", "2012", "61396", "34394", "1545", "55027", "2422", "32930",
-                     "55274", "8644")
+                     "55274", "8644",
+                     # mensajes del servidor: publicidad, tiempo, prevision y lluvia
+                     "43653", "45118", "26013", "160", "1167", "3363")
 
 sta = network.WLAN(network.STA_IF)
 
@@ -195,6 +197,36 @@ import my_server
 # ---------- paso automatico a marcador (servidor propio por http, sin TLS) ----------
 import ajustes_tc001
 _rel = ajustes_tc001.AJUSTES.get("relay", {})
+
+# ---------- mensajes del servidor propio (publicidad, tiempo, lluvia) por http ----------
+# Se bajan cada MENSAJES_SEG y, con la cola vacia, se encolan los que tocan. Los iconos que
+# falten se piden al servidor por http (/iconos/<n>.gif), sin TLS.
+MENSAJES_SEG = 5 * 60
+import mensajes_remotos
+if mensajes_remotos._relay():
+    my_network.download_icon = mensajes_remotos.bajar_icono
+    _mt = {"bajada": 0, "rev": 0}
+    _frame_msg = my_display.display_clock_frame
+
+    def _frame_m(*a, **k):
+        ahora = time.time()
+        if ahora - _mt["rev"] >= 20:
+            _mt["rev"] = ahora
+            try:
+                if ahora - _mt["bajada"] >= MENSAJES_SEG:
+                    _mt["bajada"] = ahora
+                    mensajes_remotos.bajar()
+                if not my_server.message_queue:
+                    for _p in mensajes_remotos.tocan():
+                        if not my_server.enqueue_awtrix_payload(_p):
+                            break
+            except Exception as e:
+                print("[MENSAJES] error:", e)
+            gc.collect()
+        return _frame_msg(*a, **k)
+
+    my_display.display_clock_frame = _frame_m
+
 if _rel.get("url") and _rel.get("auto"):
     import modo_fbm
     _t = {"rev": 0, "lista": 0}
