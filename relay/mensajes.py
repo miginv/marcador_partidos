@@ -201,9 +201,12 @@ def pub_de(notif, lista_partidos=None):
     return list(vistos.values())
 
 
-def con_pub(d, notif, lista_partidos):
-    """El JSON del partido con m.pub (bytes); si no hay publicidad, tal cual."""
+def con_pub(d, notif, lista_partidos, nombre=None):
+    """El JSON del partido con m.pub (bytes); si no hay publicidad, tal cual.
+    pub.json "sin_pub": [nombre, alias, host o grupo] -> esas pantallas no reciben publicidad."""
     try:
+        if nombre and es_para(nombre, _leer("pub.json", {}).get("sin_pub", [])):
+            return d
         pub = pub_de(notif, lista_partidos)
         if not pub:
             return d

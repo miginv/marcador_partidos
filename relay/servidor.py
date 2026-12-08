@@ -249,7 +249,7 @@ class H(BaseHTTPRequestHandler):
         elif ruta.startswith("/m/") and "_" not in ruta:
             with _lock:
                 lista = DATOS.get("/partidos.json")
-            d = MSG.con_pub(d, ruta[3:-5], lista)
+            d = MSG.con_pub(d, ruta[3:-5], lista, claves()["claves"].get(k))
         self._resp(200, d)
 
     do_HEAD = do_GET
