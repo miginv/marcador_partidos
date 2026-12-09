@@ -1,19 +1,7 @@
 {
- "actualizado": "2026-12-08 14:45",
+ "actualizado": "2026-12-09 13:00",
  "nota": "Borra o anade entradas libremente. La placa usa notif+buscar+skip para localizar el partido; ts = inicio en epoch UTC (segundos).",
  "partidos": [
-  {
-   "ts": 1796753700,
-   "fecha": "08/12/2026",
-   "hora": "19:15",
-   "local": "BALONCESTO ALCALA",
-   "visit": "JANSEN BT \"A\"",
-   "campo": "EL JUNCAL, PABELLON",
-   "categoria": "Infantil Femenino LIGA AHORRAMAS - PLATA/BRONCE",
-   "notif": "376040",
-   "buscar": "alcala",
-   "skip": 1600
-  },
   {
    "ts": 1796833800,
    "fecha": "09/12/2026",
@@ -49,6 +37,42 @@
    "notif": "374052",
    "buscar": "getafe",
    "skip": 950
+  },
+  {
+   "ts": 1796926500,
+   "fecha": "10/12/2026",
+   "hora": "19:15",
+   "local": "C.B. GETAFE \"A\"",
+   "visit": "VILLALBA KAWASAKI PALMETO",
+   "campo": "JUAN DE LA CIERVA, PABELLON Pista 1",
+   "categoria": "Cadete Masculino LIGA AHORRAMAS - PLATA/BRONCE",
+   "notif": "376274",
+   "buscar": "getafe",
+   "skip": 950
+  },
+  {
+   "ts": 1796929200,
+   "fecha": "10/12/2026",
+   "hora": "20:00",
+   "local": "RICOPIA FUNBAL ALCALA CBJA",
+   "visit": "LASO ACADEMY",
+   "campo": "RETAMAR, PABELLON COLEGIO",
+   "categoria": "Liga VIPS Masculina",
+   "notif": "373830",
+   "buscar": "alcala",
+   "skip": 1600
+  },
+  {
+   "ts": 1796931000,
+   "fecha": "10/12/2026",
+   "hora": "20:30",
+   "local": "COSLADA C.B. SERRACINES",
+   "visit": "IE UNIVERSITY",
+   "campo": "C.E.I.P. SERRACINES, PABELLON",
+   "categoria": "2ª Div Aut Fem ORO",
+   "notif": "389767",
+   "buscar": "serracines",
+   "skip": 100
   },
   {
    "ts": 1797280200,
