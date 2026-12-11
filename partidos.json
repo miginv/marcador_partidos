@@ -1,43 +1,7 @@
 {
- "actualizado": "2026-12-10 13:00",
+ "actualizado": "2026-12-11 13:00",
  "nota": "Borra o anade entradas libremente. La placa usa notif+buscar+skip para localizar el partido; ts = inicio en epoch UTC (segundos).",
  "partidos": [
-  {
-   "ts": 1796926500,
-   "fecha": "10/12/2026",
-   "hora": "19:15",
-   "local": "C.B. GETAFE \"A\"",
-   "visit": "VILLALBA KAWASAKI PALMETO",
-   "campo": "JUAN DE LA CIERVA, PABELLON Pista 1",
-   "categoria": "Cadete Masculino LIGA AHORRAMAS - PLATA/BRONCE",
-   "notif": "376274",
-   "buscar": "getafe",
-   "skip": 950
-  },
-  {
-   "ts": 1796929200,
-   "fecha": "10/12/2026",
-   "hora": "20:00",
-   "local": "RICOPIA FUNBAL ALCALA CBJA",
-   "visit": "LASO ACADEMY",
-   "campo": "RETAMAR, PABELLON COLEGIO",
-   "categoria": "Liga VIPS Masculina",
-   "notif": "373830",
-   "buscar": "alcala",
-   "skip": 1600
-  },
-  {
-   "ts": 1796931000,
-   "fecha": "10/12/2026",
-   "hora": "20:30",
-   "local": "COSLADA C.B. SERRACINES",
-   "visit": "IE UNIVERSITY",
-   "campo": "C.E.I.P. SERRACINES, PABELLON",
-   "categoria": "2ª Div Aut Fem ORO",
-   "notif": "389767",
-   "buscar": "serracines",
-   "skip": 100
-  },
   {
    "ts": 1797012000,
    "fecha": "11/12/2026",
@@ -61,6 +25,66 @@
    "notif": "373600",
    "buscar": "alcobendas",
    "skip": 1500
+  },
+  {
+   "ts": 1797064200,
+   "fecha": "12/12/2026",
+   "hora": "09:30",
+   "local": "BALONCESTO RIVAS SURESTE A",
+   "visit": "COSLADA C.B. SERRACINES",
+   "campo": "PARQUE DEL SURESTE, Pista 3",
+   "categoria": "Alv Mas 2ºaño LIGA MARCO ALDANY - ORO",
+   "notif": "394190",
+   "buscar": "serracines",
+   "skip": 100
+  },
+  {
+   "ts": 1797076800,
+   "fecha": "12/12/2026",
+   "hora": "13:00",
+   "local": "LICEO FRANCES ÁLVARO",
+   "visit": "COSLADA C.B. SERRACINES",
+   "campo": "LICEO FRANCES, COLEGIO (Descubierto)",
+   "categoria": "Alv Fem 2ºaño LIGA MARCO ALDANY - PLATA",
+   "notif": "395557",
+   "buscar": "serracines",
+   "skip": 100
+  },
+  {
+   "ts": 1797087600,
+   "fecha": "12/12/2026",
+   "hora": "16:00",
+   "local": "FEMENINO FUENLABRADA AZUL",
+   "visit": "COSLADA C.B. SERRACINES",
+   "campo": "EL TRIGAL, PABELLON",
+   "categoria": "Cadete Fem. Pref.",
+   "notif": "391563",
+   "buscar": "serracines",
+   "skip": 100
+  },
+  {
+   "ts": 1797089400,
+   "fecha": "12/12/2026",
+   "hora": "16:30",
+   "local": "COSLADA C.B. SERRACINES",
+   "visit": "ARAVACA BASKET C.D.E.",
+   "campo": "C.E.I.P. SERRACINES, PABELLON",
+   "categoria": "Infantil Fem. Pref.",
+   "notif": "404445",
+   "buscar": "serracines",
+   "skip": 100
+  },
+  {
+   "ts": 1797095700,
+   "fecha": "12/12/2026",
+   "hora": "18:15",
+   "local": "COSLADA C.B. SERRACINES",
+   "visit": "PILARISTAS",
+   "campo": "C.E.I.P. SERRACINES, PABELLON",
+   "categoria": "Junior Masc. Pref.",
+   "notif": "378674",
+   "buscar": "serracines",
+   "skip": 100
   },
   {
    "ts": 1797280200,
