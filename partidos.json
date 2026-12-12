@@ -1,43 +1,7 @@
 {
- "actualizado": "2026-12-11 13:00",
+ "actualizado": "2026-12-12 13:00",
  "nota": "Borra o anade entradas libremente. La placa usa notif+buscar+skip para localizar el partido; ts = inicio en epoch UTC (segundos).",
  "partidos": [
-  {
-   "ts": 1797012000,
-   "fecha": "11/12/2026",
-   "hora": "19:00",
-   "local": "RICOPIA FUNBAL ALCALA CBJA \"A\"",
-   "visit": "PLK360 C.B. CIUDAD DE MÓSTOLES",
-   "campo": "JUAN DE AUSTRIA, PABELLON (PISTA CENTRAL)",
-   "categoria": "Cadete Masculino LIGA AHORRAMAS - PLATA/BRONCE",
-   "notif": "376187",
-   "buscar": "alcala",
-   "skip": 1600
-  },
-  {
-   "ts": 1797017400,
-   "fecha": "11/12/2026",
-   "hora": "20:30",
-   "local": "C.B. LAS ROZAS",
-   "visit": "FUNDAL ALCOBENDAS",
-   "campo": "ALFREDO ESPINIELLA, PABELLON (PISTA CENTRAL)",
-   "categoria": "Liga VIPS Femenina",
-   "notif": "373600",
-   "buscar": "alcobendas",
-   "skip": 1500
-  },
-  {
-   "ts": 1797064200,
-   "fecha": "12/12/2026",
-   "hora": "09:30",
-   "local": "BALONCESTO RIVAS SURESTE A",
-   "visit": "COSLADA C.B. SERRACINES",
-   "campo": "PARQUE DEL SURESTE, Pista 3",
-   "categoria": "Alv Mas 2ºaño LIGA MARCO ALDANY - ORO",
-   "notif": "394190",
-   "buscar": "serracines",
-   "skip": 100
-  },
   {
    "ts": 1797076800,
    "fecha": "12/12/2026",
@@ -83,6 +47,78 @@
    "campo": "C.E.I.P. SERRACINES, PABELLON",
    "categoria": "Junior Masc. Pref.",
    "notif": "378674",
+   "buscar": "serracines",
+   "skip": 100
+  },
+  {
+   "ts": 1797152400,
+   "fecha": "13/12/2026",
+   "hora": "10:00",
+   "local": "MOSTOLES BASKET VESTAL REFORMAS",
+   "visit": "COSLADA C.B. SERRACINES",
+   "campo": "PIO BAROJA, PABELLON C.E.I.P.",
+   "categoria": "Cadete Masc. Pref.",
+   "notif": "390572",
+   "buscar": "serracines",
+   "skip": 100
+  },
+  {
+   "ts": 1797174000,
+   "fecha": "13/12/2026",
+   "hora": "16:00",
+   "local": "C.D.I. ROZASBASKET",
+   "visit": "COSLADA C.B. SERRACINES",
+   "campo": "I.E.S. JOSE GARCIA NIETO, PABELLON",
+   "categoria": "2ª Div Aut Masc BRONCE",
+   "notif": "398702",
+   "buscar": "serracines",
+   "skip": 100
+  },
+  {
+   "ts": 1797175800,
+   "fecha": "13/12/2026",
+   "hora": "16:30",
+   "local": "COSLADA C.B. SERRACINES",
+   "visit": "SAN AGUSTIN MADRID \"A\"",
+   "campo": "C.E.I.P. SERRACINES, PABELLON",
+   "categoria": "Sub 22 Masc. PLATA",
+   "notif": "391024",
+   "buscar": "serracines",
+   "skip": 100
+  },
+  {
+   "ts": 1797183000,
+   "fecha": "13/12/2026",
+   "hora": "18:30",
+   "local": "U.B. FEMENINO HUMANES",
+   "visit": "COSLADA C.B. SERRACINES",
+   "campo": "CAMPOHERMOSO, PABELLON",
+   "categoria": "2ª Div Aut Fem ORO",
+   "notif": "389762",
+   "buscar": "serracines",
+   "skip": 100
+  },
+  {
+   "ts": 1797184800,
+   "fecha": "13/12/2026",
+   "hora": "19:00",
+   "local": "REVOLUTION",
+   "visit": "COSLADA C.B. SERRACINES",
+   "campo": "ALUCHE, PDVO. MPAL.",
+   "categoria": "Liga Ginos Masculina PLATA",
+   "notif": "382250",
+   "buscar": "serracines",
+   "skip": 100
+  },
+  {
+   "ts": 1797184800,
+   "fecha": "13/12/2026",
+   "hora": "19:00",
+   "local": "SAN AGUSTIN LOS NEGRALES \"B\"",
+   "visit": "COSLADA C.B. PLS SERRACINES",
+   "campo": "COLEGIO SAN AGUSTIN LOS NEGRALES, PABELLON",
+   "categoria": "2ª Div Aut Masc BRONCE",
+   "notif": "399080",
    "buscar": "serracines",
    "skip": 100
   },
