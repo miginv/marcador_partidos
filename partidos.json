@@ -1,67 +1,7 @@
 {
- "actualizado": "2026-12-13 13:00",
+ "actualizado": "2026-12-14 13:00",
  "nota": "Borra o anade entradas libremente. La placa usa notif+buscar+skip para localizar el partido; ts = inicio en epoch UTC (segundos).",
  "partidos": [
-  {
-   "ts": 1797174000,
-   "fecha": "13/12/2026",
-   "hora": "16:00",
-   "local": "C.D.I. ROZASBASKET",
-   "visit": "COSLADA C.B. SERRACINES",
-   "campo": "I.E.S. JOSE GARCIA NIETO, PABELLON",
-   "categoria": "2ª Div Aut Masc BRONCE",
-   "notif": "398702",
-   "buscar": "serracines",
-   "skip": 100
-  },
-  {
-   "ts": 1797175800,
-   "fecha": "13/12/2026",
-   "hora": "16:30",
-   "local": "COSLADA C.B. SERRACINES",
-   "visit": "SAN AGUSTIN MADRID \"A\"",
-   "campo": "C.E.I.P. SERRACINES, PABELLON",
-   "categoria": "Sub 22 Masc. PLATA",
-   "notif": "391024",
-   "buscar": "serracines",
-   "skip": 100
-  },
-  {
-   "ts": 1797183000,
-   "fecha": "13/12/2026",
-   "hora": "18:30",
-   "local": "U.B. FEMENINO HUMANES",
-   "visit": "COSLADA C.B. SERRACINES",
-   "campo": "CAMPOHERMOSO, PABELLON",
-   "categoria": "2ª Div Aut Fem ORO",
-   "notif": "389762",
-   "buscar": "serracines",
-   "skip": 100
-  },
-  {
-   "ts": 1797184800,
-   "fecha": "13/12/2026",
-   "hora": "19:00",
-   "local": "REVOLUTION",
-   "visit": "COSLADA C.B. SERRACINES",
-   "campo": "ALUCHE, PDVO. MPAL.",
-   "categoria": "Liga Ginos Masculina PLATA",
-   "notif": "382250",
-   "buscar": "serracines",
-   "skip": 100
-  },
-  {
-   "ts": 1797184800,
-   "fecha": "13/12/2026",
-   "hora": "19:00",
-   "local": "SAN AGUSTIN LOS NEGRALES \"B\"",
-   "visit": "COSLADA C.B. PLS SERRACINES",
-   "campo": "COLEGIO SAN AGUSTIN LOS NEGRALES, PABELLON",
-   "categoria": "2ª Div Aut Masc BRONCE",
-   "notif": "399080",
-   "buscar": "serracines",
-   "skip": 100
-  },
   {
    "ts": 1797266700,
    "fecha": "14/12/2026",
@@ -97,6 +37,42 @@
    "notif": "409856",
    "buscar": "serracines",
    "skip": 100
+  },
+  {
+   "ts": 1797354000,
+   "fecha": "15/12/2026",
+   "hora": "18:00",
+   "local": "CORAZONISTAS BLANCO",
+   "visit": "COSLADA C.B. SERRACINES",
+   "campo": "CORAZONISTAS, COLEGIO",
+   "categoria": "Infantil Fem. Pref.",
+   "notif": "404427",
+   "buscar": "serracines",
+   "skip": 100
+  },
+  {
+   "ts": 1797364800,
+   "fecha": "15/12/2026",
+   "hora": "21:00",
+   "local": "CHAVALES",
+   "visit": "PBL SUPER SENIOR",
+   "campo": "EVEREST, COLEGIO",
+   "categoria": "FreeBasket O45 Masculina",
+   "notif": "410896",
+   "buscar": "senior",
+   "skip": 0
+  },
+  {
+   "ts": 1797365100,
+   "fecha": "15/12/2026",
+   "hora": "21:05",
+   "local": "MARIANGELES LAKERS",
+   "visit": "VILLA DE VALLEKAS VETERANOS",
+   "campo": "CAJA MAGICA 4",
+   "categoria": "FreeBasket O35 Masculina",
+   "notif": "407306",
+   "buscar": "veteranos",
+   "skip": 50
   },
   {
    "ts": 1799695800,
