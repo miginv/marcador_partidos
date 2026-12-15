@@ -1,43 +1,7 @@
 {
- "actualizado": "2026-12-14 13:00",
+ "actualizado": "2026-12-15 13:00",
  "nota": "Borra o anade entradas libremente. La placa usa notif+buscar+skip para localizar el partido; ts = inicio en epoch UTC (segundos).",
  "partidos": [
-  {
-   "ts": 1797266700,
-   "fecha": "14/12/2026",
-   "hora": "17:45",
-   "local": "GSD BALONCESTO ALCALA \"C\"",
-   "visit": "RICOPIA FUNBAL ALCALA CBJA \"B\"",
-   "campo": "GREDOS SAN DIEGO ALCALA, COLEGIO (Techado)",
-   "categoria": "Benj Mas 1ºaño LIGA MARCO ALDANY",
-   "notif": "394704",
-   "buscar": "alcala",
-   "skip": 1700
-  },
-  {
-   "ts": 1797270300,
-   "fecha": "14/12/2026",
-   "hora": "18:45",
-   "local": "UROS DE RIVAS `A´",
-   "visit": "RICOPIA FUNBAL ALCALA CBJA",
-   "campo": "FUHEM HIPATIA, PABELLON COLEGIO",
-   "categoria": "Alv Fem 2ºaño LIGA MARCO ALDANY - ORO",
-   "notif": "394910",
-   "buscar": "alcala",
-   "skip": 1700
-  },
-  {
-   "ts": 1797280200,
-   "fecha": "14/12/2026",
-   "hora": "21:30",
-   "local": "BAR EL RINCON DE FUENCARRAL",
-   "visit": "SERRACINES FEMENINO",
-   "campo": "EST. LAS TABLAS 2",
-   "categoria": "FreeBasket O35 Femenina",
-   "notif": "409856",
-   "buscar": "serracines",
-   "skip": 100
-  },
   {
    "ts": 1797354000,
    "fecha": "15/12/2026",
@@ -73,6 +37,42 @@
    "notif": "407306",
    "buscar": "veteranos",
    "skip": 50
+  },
+  {
+   "ts": 1797444000,
+   "fecha": "16/12/2026",
+   "hora": "19:00",
+   "local": "RICOPIA FUNBAL ALCALA CBJA",
+   "visit": "SANJORGE MADRID",
+   "campo": "JUAN DE AUSTRIA, PABELLON (PISTA CENTRAL)",
+   "categoria": "Sub 22 Masc. ORO",
+   "notif": "383229",
+   "buscar": "alcala",
+   "skip": 1700
+  },
+  {
+   "ts": 1797447600,
+   "fecha": "16/12/2026",
+   "hora": "20:00",
+   "local": "CB ARGANZUELA CENTRO VETERANOS",
+   "visit": "RCK",
+   "campo": "CAMPUS SUR UPM P2",
+   "categoria": "FreeBasket O35 Masculina",
+   "notif": "409504",
+   "buscar": "veteranos",
+   "skip": 50
+  },
+  {
+   "ts": 1797454800,
+   "fecha": "16/12/2026",
+   "hora": "22:00",
+   "local": "LARRY\\u0027S",
+   "visit": "SERRACINES MASCULINO A",
+   "campo": "ESCUELA IDEO P3",
+   "categoria": "FreeBasket O35 Masculina",
+   "notif": "409343",
+   "buscar": "serracines",
+   "skip": 100
   },
   {
    "ts": 1799695800,
