@@ -3,30 +3,6 @@
  "nota": "Borra o anade entradas libremente. La placa usa notif+buscar+skip para localizar el partido; ts = inicio en epoch UTC (segundos).",
  "partidos": [
   {
-   "ts": 1797444000,
-   "fecha": "16/12/2026",
-   "hora": "19:00",
-   "local": "RICOPIA FUNBAL ALCALA CBJA",
-   "visit": "SANJORGE MADRID",
-   "campo": "JUAN DE AUSTRIA, PABELLON (PISTA CENTRAL)",
-   "categoria": "Sub 22 Masc. ORO",
-   "notif": "383229",
-   "buscar": "alcala",
-   "skip": 1700
-  },
-  {
-   "ts": 1797447600,
-   "fecha": "16/12/2026",
-   "hora": "20:00",
-   "local": "CB ARGANZUELA CENTRO VETERANOS",
-   "visit": "RCK",
-   "campo": "CAMPUS SUR UPM P2",
-   "categoria": "FreeBasket O35 Masculina",
-   "notif": "409504",
-   "buscar": "veteranos",
-   "skip": 50
-  },
-  {
    "ts": 1797454800,
    "fecha": "16/12/2026",
    "hora": "22:00",
@@ -49,30 +25,6 @@
    "notif": "395568",
    "buscar": "serracines",
    "skip": 100
-  },
-  {
-   "ts": 1797534300,
-   "fecha": "17/12/2026",
-   "hora": "20:05",
-   "local": "CBC PURETAS",
-   "visit": "PARLA BASQUET VETERANOS",
-   "campo": "BUEN CONSEJO 2",
-   "categoria": "FreeBasket O45 Masculina",
-   "notif": "410809",
-   "buscar": "veteranos",
-   "skip": 50
-  },
-  {
-   "ts": 1797541200,
-   "fecha": "17/12/2026",
-   "hora": "22:00",
-   "local": "CSA",
-   "visit": "VILLANUEVA DE LA CAÑADA VETERANOS",
-   "campo": "RICHMOND P2",
-   "categoria": "FreeBasket O35 Masculina",
-   "notif": "409582",
-   "buscar": "veteranos",
-   "skip": 50
   },
   {
    "ts": 1799695800,
