@@ -1,43 +1,7 @@
 {
- "actualizado": "2026-12-15 13:00",
+ "actualizado": "2026-12-16 13:00",
  "nota": "Borra o anade entradas libremente. La placa usa notif+buscar+skip para localizar el partido; ts = inicio en epoch UTC (segundos).",
  "partidos": [
-  {
-   "ts": 1797354000,
-   "fecha": "15/12/2026",
-   "hora": "18:00",
-   "local": "CORAZONISTAS BLANCO",
-   "visit": "COSLADA C.B. SERRACINES",
-   "campo": "CORAZONISTAS, COLEGIO",
-   "categoria": "Infantil Fem. Pref.",
-   "notif": "404427",
-   "buscar": "serracines",
-   "skip": 100
-  },
-  {
-   "ts": 1797364800,
-   "fecha": "15/12/2026",
-   "hora": "21:00",
-   "local": "CHAVALES",
-   "visit": "PBL SUPER SENIOR",
-   "campo": "EVEREST, COLEGIO",
-   "categoria": "FreeBasket O45 Masculina",
-   "notif": "410896",
-   "buscar": "senior",
-   "skip": 0
-  },
-  {
-   "ts": 1797365100,
-   "fecha": "15/12/2026",
-   "hora": "21:05",
-   "local": "MARIANGELES LAKERS",
-   "visit": "VILLA DE VALLEKAS VETERANOS",
-   "campo": "CAJA MAGICA 4",
-   "categoria": "FreeBasket O35 Masculina",
-   "notif": "407306",
-   "buscar": "veteranos",
-   "skip": 50
-  },
   {
    "ts": 1797444000,
    "fecha": "16/12/2026",
@@ -73,6 +37,42 @@
    "notif": "409343",
    "buscar": "serracines",
    "skip": 100
+  },
+  {
+   "ts": 1797527700,
+   "fecha": "17/12/2026",
+   "hora": "18:15",
+   "local": "MOVISTAR ESTUDIANTES ETXARRI",
+   "visit": "COSLADA C.B. SERRACINES",
+   "campo": "LA NEVERA, PABELLON (PISTA 2)",
+   "categoria": "Alv Fem 2ºaño LIGA MARCO ALDANY - PLATA",
+   "notif": "395568",
+   "buscar": "serracines",
+   "skip": 100
+  },
+  {
+   "ts": 1797534300,
+   "fecha": "17/12/2026",
+   "hora": "20:05",
+   "local": "CBC PURETAS",
+   "visit": "PARLA BASQUET VETERANOS",
+   "campo": "BUEN CONSEJO 2",
+   "categoria": "FreeBasket O45 Masculina",
+   "notif": "410809",
+   "buscar": "veteranos",
+   "skip": 50
+  },
+  {
+   "ts": 1797541200,
+   "fecha": "17/12/2026",
+   "hora": "22:00",
+   "local": "CSA",
+   "visit": "VILLANUEVA DE LA CAÑADA VETERANOS",
+   "campo": "RICHMOND P2",
+   "categoria": "FreeBasket O35 Masculina",
+   "notif": "409582",
+   "buscar": "veteranos",
+   "skip": 50
   },
   {
    "ts": 1799695800,
