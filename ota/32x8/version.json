@@ -1,5 +1,5 @@
 {
-  "version": "1.0.20",
+  "version": "1.0.21",
   "files": [
     "modo_fbm.py"
   ],
@@ -21,7 +21,7 @@
   ],
   "sha": {
     "boot.py": "060e36a1dd77738c",
-    "marcador_fbm.py": "e5198042f1d26d98",
+    "marcador_fbm.py": "5c646ff677a3d994",
     "marcador_disp.py": "9698360f7848a2fc",
     "gesdeportiva.py": "433814a4c94cb3e7",
     "modo_fbm.py": "49747b2365b634aa",

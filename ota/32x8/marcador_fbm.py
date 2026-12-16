@@ -495,6 +495,7 @@ if _wlan.isconnected():
         PARTIDOS = _l
 _ult_descarga = time.time()
 _ult_ntp = time.time()
+_ult_brillo = 0            # 0 = refresca el brillo del servidor en la 1a vuelta del bucle
 _sin_wifi = None
 HECHOS = leer_hechos()
 print("[BOOT] partidos:", len(PARTIDOS), "hechos:", len(HECHOS))
@@ -526,6 +527,21 @@ while True:
             if _l is not None:
                 PARTIDOS = _l
             del _l
+
+        # el brillo del marcador tambien lo manda el servidor (ajustes_remotos): se refresca
+        # en caliente, como el reloj, para no quedarse con el brillo de cuando entro al modo
+        if _wlan.isconnected() and time.time() - _ult_brillo > 30:
+            _ult_brillo = time.time()
+            try:
+                import ajustes_remotos
+                ajustes_remotos.bajar("marcador")
+                _b = ajustes_remotos.brillo(True)
+                if _b:
+                    my_shared.BRIGHTNESS = _b
+                del ajustes_remotos
+                gc.collect()
+            except Exception as _e:
+                print("[BRILLO]", _e)
 
         # si el NTP fallo al arrancar se reintenta cada minuto: sin hora la placa no sabe
         # que el partido aun queda lejos y no vuelve al reloj
