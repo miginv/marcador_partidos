@@ -1,19 +1,7 @@
 {
- "actualizado": "2026-12-16 13:00",
+ "actualizado": "2026-12-17 13:01",
  "nota": "Borra o anade entradas libremente. La placa usa notif+buscar+skip para localizar el partido; ts = inicio en epoch UTC (segundos).",
  "partidos": [
-  {
-   "ts": 1797454800,
-   "fecha": "16/12/2026",
-   "hora": "22:00",
-   "local": "LARRY\\u0027S",
-   "visit": "SERRACINES MASCULINO A",
-   "campo": "ESCUELA IDEO P3",
-   "categoria": "FreeBasket O35 Masculina",
-   "notif": "409343",
-   "buscar": "serracines",
-   "skip": 100
-  },
   {
    "ts": 1797527700,
    "fecha": "17/12/2026",
