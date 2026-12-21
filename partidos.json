@@ -1,31 +1,7 @@
 {
- "actualizado": "2026-12-20 13:00",
+ "actualizado": "2026-12-21 13:00",
  "nota": "Borra o anade entradas libremente. La placa usa notif+buscar+skip para localizar el partido; ts = inicio en epoch UTC (segundos).",
  "partidos": [
-  {
-   "ts": 1797765300,
-   "fecha": "20/12/2026",
-   "hora": "12:15",
-   "local": "COSLADA C.B. SERRACINES",
-   "visit": "TRANSGRUMA C.B. CIUDAD DE MÓSTOLES",
-   "campo": "C.E.I.P. SERRACINES, PABELLON",
-   "categoria": "Liga Ginos Masculina PLATA",
-   "notif": "382257",
-   "buscar": "serracines",
-   "skip": 150
-  },
-  {
-   "ts": 1797786900,
-   "fecha": "20/12/2026",
-   "hora": "18:15",
-   "local": "CONSTRUCCIONES IGLESIAS PIRATAS SOTO BASKET",
-   "visit": "COSLADA C.B. SERRACINES",
-   "campo": "SOTO DEL REAL, PABELLON",
-   "categoria": "Sub 22 Masc. PLATA",
-   "notif": "391026",
-   "buscar": "serracines",
-   "skip": 150
-  },
   {
    "ts": 1799695800,
    "fecha": "11/01/2027",
